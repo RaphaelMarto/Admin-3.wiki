@@ -25,9 +25,9 @@ Apres avoir récupérer l'iso de EXSi. <br> <br>
 ![](https://i.goopics.net/pb0x99.png) <br>
 Ouvrer Vmware. <br> <br>
 ![](https://i.goopics.net/4vjnh3.png) <br> <br>
-Une foire ouvert aller dans file et crée uun nouvelle machine. <br> <br>
+Une foire ouvert aller dans file et crée une nouvelle machine. <br> <br>
 ![](https://i.goopics.net/ce778s.png) <br> <br>
-Sélectionner l'iso télécharger précédemment <br> <br>
+Sélectionner l'iso téléchargé précédemment <br> <br>
 ![](https://i.goopics.net/9hlexr.png) <br> <br>
 Mettre une taille adéquate (142Go par défaut) <br> <br>
 ![](https://i.goopics.net/qbv9pj.png) <br> <br>
