@@ -124,3 +124,11 @@ Deux versions de CentOS existe:
 ![](https://i.goopics.net/etn71p.png)
 
 # Configuration du routeur
+Recréez une VM comme montrer précédemment
+
+## Configurations pour pouvoir atteindre le serveur web.
+1. Sur nos machines entrez la commande `nmtui`.
+![image](https://user-images.githubusercontent.com/62069633/194961121-630c7889-f66f-4b5d-8536-15d8af81d82c.png)
+2. Entrez sur enter et choisissez l'interface réseau "ens192" pour l'éditer.  
+![image](https://user-images.githubusercontent.com/62069633/194961327-04a0f670-b312-4c7b-9c78-6c59e0107617.png)
+3. Ici dans "Manuel" entrez les adresses IP ainsi que la passerelle (l'IP mise sur le router)
