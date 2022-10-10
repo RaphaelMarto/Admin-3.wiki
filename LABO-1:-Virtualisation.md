@@ -23,31 +23,72 @@ Après avoir compéter le formulaire (si vous y êtes parvenu parce que la techn
 ## Installer EXSi sur VMWare
 Maintenant que nous avons notre ISO nous pouvons installer notre hyperviseur de type 2 (EXSi) sur notre hyperviseur de type 1 (VMWare).
 Pour se faire cliquer sur "Create a New Virtual Machine" dans le menu qui apparait à l'exécution de VMawre.  
-![image](https://user-images.githubusercontent.com/62069633/194924697-557ab932-95d3-49ee-ab0d-9b9fb045d5bd.png)
-Choisissez ensuite l'iso de EXSi
-![image](https://user-images.githubusercontent.com/62069633/194926215-e24ad396-2d5f-4ac4-b398-0a7eb8bd3109.png)
 
+![image](https://user-images.githubusercontent.com/62069633/194924697-557ab932-95d3-49ee-ab0d-9b9fb045d5bd.png) <br>
+
+Choisissez ensuite l'iso de EXSi <br>
+
+![](https://i.goopics.net/9hlexr.png)
+
+Mettre une taille adéquate (142Go par défaut)
+
+![](https://i.goopics.net/qbv9pj.png)
+
+Vous pouvez à présent démarrer l'installation de votre machine une fois lancée vous devez appuyer rapidement sur shift+o et entrer la commande suivante: <br>
+> runweasel cdromboot systemMediaSize=min
+
+Ceci est pour éviter qu'une partition nommer VMFSL prenne plus de 32 Go de placer et ne laisse donc pas assez de place pour nos machine futures.
 
 # Installations des VM CentOS 7
-![](https://i.goopics.net/pb0x99.png)
+
+
+1. Tout d'abord récupéré l'iso centOS 7.
+
 ![](https://i.goopics.net/0tlh72.png)
-![](https://i.goopics.net/2gri55.png)
-![](https://i.goopics.net/etn71p.png)
-![](https://i.goopics.net/jmcm0n.png)
-![](https://i.goopics.net/o8qxdo.png)
-![](https://i.goopics.net/6i0mm6.png)
-![](https://i.goopics.net/4vjnh3.png)
-![](https://i.goopics.net/ce778s.png)
-![](https://i.goopics.net/9hlexr.png)
-![](https://i.goopics.net/qbv9pj.png)
+
+2. Lancer la machine Exsi installé auparavant puis entrée l'adresse donnée a l'écran.
+
 ![](https://i.goopics.net/j589h8.png)
+
+3. Une fois arriver à cet écran connecter vous avec l'utilisateur root crée précédemment.
+
 ![](https://i.goopics.net/uuqmbc.png)
+
+4. Quand vous êtes connecté cliquer sur crée une nouvelle machine.
+
 ![](https://i.goopics.net/thvvq3.png)
-![](https://i.goopics.net/7j3mev.png)
+
+5. Sélectionner crée une nouvelle machine puis sélectionner votre distribution.
+
 ![](https://i.goopics.net/byooo2.png)
-![](https://i.goopics.net/eskwuq.png)
+
+5. Choisissez bien banque de données et sélectionner l'iso centOS.
+
+![](https://i.goopics.net/7j3mev.png)
+
+6. Une fois cela fait, cliquer sur terminer et lancer la machine pour arriver à cet écran.
+
+![](https://i.goopics.net/jmcm0n.png)
+
+7. Résolvez tous les problèmes en commencent par activer le réseaux (mettre on)
+
+![](https://i.goopics.net/o8qxdo.png)
+
+8. Vérifier bien que le disk est sélectionné.
+
+![](https://i.goopics.net/6i0mm6.png)
+
+9. Ajouter le lien vers le miroir utilisé.
+
 ![](https://i.goopics.net/1ck3ti.png)
+
+10. Pour le dernier vous devez choisir votre mode d'installation adéquat.
+
 ![](https://i.goopics.net/2bunvj.png)
+
+11. Puis vous pouvez lancer l'installation pendant que celle-ci s'effectue vous pouvez déjà créé un utilisateur et mettre le mot de passe root
+
 ![](https://i.goopics.net/alm9pk.png)
+
 # Configuration du vswitch
 # Configuration du routeur
