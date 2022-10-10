@@ -62,33 +62,51 @@ Ceci est pour éviter qu'une partition nommer VMFSL prenne plus de 32 Go de plac
 
 ![](https://i.goopics.net/byooo2.png)
 
-5. Choisissez bien banque de données et sélectionner l'iso centOS.
+6. Choisissez bien banque de données et sélectionner l'iso centOS.
 
 ![](https://i.goopics.net/7j3mev.png)
 
-6. Une fois cela fait, cliquer sur terminer et lancer la machine pour arriver à cet écran.
+7. Une fois cela fait, cliquer sur terminer et lancer la machine pour arriver à cet écran.
 
 ![](https://i.goopics.net/jmcm0n.png)
 
-7. Résolvez tous les problèmes en commencent par activer le réseaux (mettre on)
+8. Résolvez tous les problèmes en commencent par activer le réseaux (mettre on)
 
 ![](https://i.goopics.net/o8qxdo.png)
 
-8. Vérifier bien que le disk est sélectionné.
+9. Vérifier bien que le disk est sélectionné.
 
 ![](https://i.goopics.net/6i0mm6.png)
 
-9. Ajouter le lien vers le miroir utilisé.
+10. Ajouter le lien vers le miroir utilisé.
 
 ![](https://i.goopics.net/1ck3ti.png)
 
-10. Pour le dernier vous devez choisir votre mode d'installation adéquat.
+11. Pour le dernier vous devez choisir votre mode d'installation adéquat.
 
 ![](https://i.goopics.net/2bunvj.png)
 
-11. Puis vous pouvez lancer l'installation pendant que celle-ci s'effectue vous pouvez déjà créé un utilisateur et mettre le mot de passe root
+12. Puis vous pouvez lancer l'installation pendant que celle-ci s'effectue vous pouvez déjà créé un utilisateur et mettre le mot de passe root
 
 ![](https://i.goopics.net/alm9pk.png)
 
 # Configuration du vswitch
+
+
+1. Cliquer sur ajouter un groupe de ports.
+
+![](https://i.goopics.net/eskwuq.png)
+
+2. Entrée les paramètre nécessaires.
+
+![](https://i.goopics.net/bay0fa.png)
+
+3. Allez éditer vos machine centOs crée précedement et changer le réseau sur ceux que vous venez de créer.
+
+![](https://i.goopics.net/2gri55.png)
+
+4. Une fois les VM attribué vous pourrez voir 1 dans la colonne VM de vos réseaux
+
+![](https://i.goopics.net/etn71p.png)
+
 # Configuration du routeur
