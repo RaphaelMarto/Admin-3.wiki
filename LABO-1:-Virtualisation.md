@@ -1,7 +1,7 @@
 # Installation ESXI
 ## Installation de VMware
 Pour cela rien de plus simple il suffit de se rendre [ici](https://www.vmware.com/be/products/workstation-player/workstation-player-evaluation.html).
-![image](https://user-images.githubusercontent.com/62069633/194916238-a7a82d0d-3902-4544-bbc0-a901aa312c60.png)
+![](https://user-images.githubusercontent.com/62069633/194916238-a7a82d0d-3902-4544-bbc0-a901aa312c60.png)
 Et de télécharger VMware.  
 Ensuite faite simplement l'installation recommandé.
 # Configuration ESXi
@@ -19,5 +19,25 @@ Faite maintenant une demande pour récupérer le produit.
 ![image](https://user-images.githubusercontent.com/62069633/194918343-1cd51c01-b8a5-41c2-a72c-7f088cc35c4a.png)
 Après avoir compéter le formulaire (si vous y êtes parvenu parce que la technique de se site est douteuse) vous pourrez télécharger l'ISO. 
 # Installations des VM CentOS 7
+![](https://i.goopics.net/pb0x99.png)
+![](https://i.goopics.net/0tlh72.png)
+![](https://i.goopics.net/2gri55.png)
+![](https://i.goopics.net/etn71p.png)
+![](https://i.goopics.net/jmcm0n.png)
+![](https://i.goopics.net/o8qxdo.png)
+![](https://i.goopics.net/6i0mm6.png)
+![](https://i.goopics.net/4vjnh3.png)
+![](https://i.goopics.net/ce778s.png)
+![](https://i.goopics.net/9hlexr.png)
+![](https://i.goopics.net/qbv9pj.png)
+![](https://i.goopics.net/j589h8.png)
+![](https://i.goopics.net/uuqmbc.png)
+![](https://i.goopics.net/thvvq3.png)
+![](https://i.goopics.net/7j3mev.png)
+![](https://i.goopics.net/byooo2.png)
+![](https://i.goopics.net/eskwuq.png)
+![](https://i.goopics.net/1ck3ti.png)
+![](https://i.goopics.net/2bunvj.png)
+![](https://i.goopics.net/alm9pk.png)
 # Configuration du vswitch
 # Configuration du routeur
