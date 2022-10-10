@@ -106,19 +106,20 @@ Deux versions de CentOS existe:
 13. Recommencez tout pour créer le service Web.
 # Configuration du vswitch
 
-1. Cliquez sur ajouter un groupe de ports.
+1. Cliquez sur ajouter "un groupe de ports" dans le menus "Mise en réseau".
 
 ![](https://i.goopics.net/eskwuq.png)
 
-2. Entrée les paramètre nécessaires.
+2. Entrez le nom (Vlan 10) et l'ID (10) du Vlan en utilisant vSwitch0.  
 
-![](https://i.goopics.net/bay0fa.png)
+![](https://i.goopics.net/bay0fa.png)  
 
-3. Allez éditer vos machine centOs crée précedement et changer le réseau sur ceux que vous venez de créer.
+3. Recommencez pour créez le deuxième Vlan (le 20).   
+4. Allez éditer vos machine CentOS créé précédemment et changer leur réseau sur ceux que vous venez de créer (10 pour le client et 20 pour le server).
 
 ![](https://i.goopics.net/2gri55.png)
 
-4. Une fois les VM attribué vous pourrez voir 1 dans la colonne VM de vos réseaux
+5. Pour vérifier que Vos VM ont bien été attribué, allez dans le menu de vos réseaux et vérifiez qu'il y ai bien un 1 dans la colonne VM.
 
 ![](https://i.goopics.net/etn71p.png)
 
