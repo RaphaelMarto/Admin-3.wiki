@@ -11,7 +11,7 @@ Il existe deux type d'hyperviseurs:
 - ### Les hyperviseurs de type 1  
 L'hyperviseur natif (ou hyperviseur de type 1) est un hyperviseur qui remplacera l'OS.  
 - ### Les hyperviseurs de type 2  
-Les hyperviseurs de type 2 sont quand à de simple logiciels tournant sur votre machine (comme VMWare). Ils sont donc plus facile d'installation mais moins performants car ils ne sont pas maître de la machine et doivent se plier aux volontés de l'OS.
+Les hyperviseurs de type 2 sont quand à eux, de simple logiciels tournant sur votre machine (comme VMWare). Ils sont donc plus facile d'installation mais moins performants car ils ne sont pas maître de la machine et doivent se plier aux volontés de l'OS.
 ## Récupérer l'ISO
 Un ISO le fichier image permettant d'installer EXSi. 
 Pour récupérer gratuitement l'ISO et obtenir des guides sur l'installation et la configuration de se dernier rendez-vous [ici](https://customerconnect.vmware.com/en/evalcenter?p=free-esxi7).  
@@ -20,27 +20,26 @@ Ensuit connectez-vous ou créez-vous un compte VMWare.
 Faite maintenant une demande pour récupérer le produit.  
 ![image](https://user-images.githubusercontent.com/62069633/194918343-1cd51c01-b8a5-41c2-a72c-7f088cc35c4a.png)
 Après avoir compéter le formulaire (si vous y êtes parvenu parce que la technique de se site est douteuse) vous pourrez télécharger l'ISO. 
+## Installer EXSi sur VMWare
+Maintenant que nous avons notre ISO nous pouvons installer notre hyperviseur de type 2 (EXSi) sur notre hyperviseur de type 1 (VMWare).
+Pour se faire cliquer sur "Create a New Virtual Machine" dans le menu qui apparait à l'exécution de VMawre.  
+![image](https://user-images.githubusercontent.com/62069633/194924697-557ab932-95d3-49ee-ab0d-9b9fb045d5bd.png)
+Choisissez ensuite l'iso de EXSi
+![image](https://user-images.githubusercontent.com/62069633/194926215-e24ad396-2d5f-4ac4-b398-0a7eb8bd3109.png)
 
-Apres avoir récupérer l'iso de EXSi. <br> <br>
-![](https://i.goopics.net/pb0x99.png) <br>
-Ouvrer Vmware. <br> <br>
-![](https://i.goopics.net/4vjnh3.png) <br> <br>
-Une foire ouvert aller dans file et crée une nouvelle machine. <br> <br>
-![](https://i.goopics.net/ce778s.png) <br> <br>
-Sélectionner l'iso téléchargé précédemment <br> <br>
-![](https://i.goopics.net/9hlexr.png) <br> <br>
-Mettre une taille adéquate (142Go par défaut) <br> <br>
-![](https://i.goopics.net/qbv9pj.png) <br> <br>
-Une fois cela terminé vous pouvez lancer l'installation de votre machine.
 
 # Installations des VM CentOS 7
-
+![](https://i.goopics.net/pb0x99.png)
 ![](https://i.goopics.net/0tlh72.png)
 ![](https://i.goopics.net/2gri55.png)
 ![](https://i.goopics.net/etn71p.png)
 ![](https://i.goopics.net/jmcm0n.png)
 ![](https://i.goopics.net/o8qxdo.png)
 ![](https://i.goopics.net/6i0mm6.png)
+![](https://i.goopics.net/4vjnh3.png)
+![](https://i.goopics.net/ce778s.png)
+![](https://i.goopics.net/9hlexr.png)
+![](https://i.goopics.net/qbv9pj.png)
 ![](https://i.goopics.net/j589h8.png)
 ![](https://i.goopics.net/uuqmbc.png)
 ![](https://i.goopics.net/thvvq3.png)
