@@ -43,9 +43,18 @@ La suite est assez classique:
 - Choisissez un type de vlavier  
 - Choisissez un mot de passe pour l'utilisateur root (admin)  
 # Installations des VM CentOS 7  
+Community Enterprise Operating System (ou CentOS) est une distribution Linux qui, comme son nom l'indique, est plutôt destiné aux entreprises. Ainsi ces plus grandes qualités sont:  
+- Une grande sécurité  
+- Une grande stabilité  
+- De longue périodes entre les différentes versions (se qui est effectivement un avantage car on doit moins souvent mettre à jour)  
 
+Cependant ces avantages viennent avec un inconvénient: il y a moins de logiciel compatible avec CentOS
 
-1. Tout d'abord récupéré l'iso centOS 7.
+Deux versions de CentOS existe:  
+- CentOS Linux qui est basé sur le code source de la distribution payante Red Hat Enterprise Linux (la version gratuite en quelque sorte)  
+- CentOS Stream qui est "la version futur de Red Hat Enterprise Linux" dans lequel les gens peuvent collaboré pour faire évoluer RHEL et donc CentOS Linux.
+
+1. Tout d'abord récupérez un iso centOS 7 [ici](https://www.centos.org/download/) (ne regardez que CentOS Linux pas CentOS Stream).
 
 ![](https://i.goopics.net/0tlh72.png)
 
