@@ -30,23 +30,26 @@ Choisissez ensuite l'iso de EXSi <br>
 
 ![](https://i.goopics.net/9hlexr.png)
 
-Mettre une taille adéquate (142Go par défaut)
+Entrez une taille adéquate par exemple 142Go comme conseillé par VMWare.
 
 ![](https://i.goopics.net/qbv9pj.png)
 
 Vous pouvez à présent démarrer l'installation de votre machine une fois lancée vous devez appuyer rapidement sur shift+o et entrer la commande suivante: <br>
 > runweasel cdromboot systemMediaSize=min
 
-Ceci est pour éviter qu'une partition nommer VMFSL prenne plus de 32 Go de placer et ne laisse donc pas assez de place pour nos machine futures.
-
-# Installations des VM CentOS 7
+Ceci permet d'éviter qu'une partition nommer VMFSL prenne plus de 32 Go de placer et ne laisse donc pas assez de place pour nos machine futures.
+La suite est assez classique:  
+- Choisissez la un disque où installer EXSi (ici la partition précédemment défini)  
+- Choisissez un type de vlavier  
+- Choisissez un mot de passe pour l'utilisateur root (admin)  
+# Installations des VM CentOS 7  
 
 
 1. Tout d'abord récupéré l'iso centOS 7.
 
 ![](https://i.goopics.net/0tlh72.png)
 
-2. Lancer la machine Exsi installé auparavant puis entrée l'adresse donnée a l'écran.
+2. Lancer la machine EXSi installé auparavant puis entrée l'adresse donnée a l'écran.
 
 ![](https://i.goopics.net/j589h8.png)
 
