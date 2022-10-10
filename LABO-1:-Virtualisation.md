@@ -78,7 +78,7 @@ Deux versions de CentOS existe:
 
 ![](https://i.goopics.net/7j3mev.png)
 
-7. Une fois cela fait, cliquer sur terminer et lancer la machine pour arriver à cet écran.
+7. Une fois cela fait, cliquez sur "terminer" et lancer la machine ce qui vous emmènera à cet écran.
 
 ![](https://i.goopics.net/jmcm0n.png)
 
@@ -86,11 +86,11 @@ Deux versions de CentOS existe:
 
 ![](https://i.goopics.net/o8qxdo.png)
 
-9. Vérifier bien que le disk est sélectionné.
+9. Vérifiez bien que le disk est bien sélectionné.
 
 ![](https://i.goopics.net/6i0mm6.png)
 
-10. Ajouter le lien vers le miroir utilisé.
+10. Ajoutez le lien vers le miroir utilisé.
 
 ![](https://i.goopics.net/1ck3ti.png)
 
@@ -102,10 +102,10 @@ Deux versions de CentOS existe:
 
 ![](https://i.goopics.net/alm9pk.png)
 
+13. Recommencez tout pour créer le service Web.
 # Configuration du vswitch
 
-
-1. Cliquer sur ajouter un groupe de ports.
+1. Cliquez sur ajouter un groupe de ports.
 
 ![](https://i.goopics.net/eskwuq.png)
 
