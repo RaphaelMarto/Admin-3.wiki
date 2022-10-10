@@ -58,15 +58,15 @@ Deux versions de CentOS existe:
 
 ![](https://i.goopics.net/0tlh72.png)
 
-2. Lancer la machine EXSi installé auparavant puis entrée l'adresse donnée a l'écran.
+2. Lancez la machine EXSi installé auparavant puis entrez l'adresse donnée a l'écran.
 
 ![](https://i.goopics.net/j589h8.png)
 
-3. Une fois arriver à cet écran connecter vous avec l'utilisateur root crée précédemment.
+3. Une fois arriver à cet écran connectez vous avec l'utilisateur root créé précédemment.
 
 ![](https://i.goopics.net/uuqmbc.png)
 
-4. Quand vous êtes connecté cliquer sur crée une nouvelle machine.
+4. Quand vous serez connecté, cliquez sur "Créer/enregistrer une machine virtuelle".
 
 ![](https://i.goopics.net/thvvq3.png)
 
