@@ -1,4 +1,5 @@
 # Installation VMWare
 # Installation ESXI
 # Configuration ESXI
-# Installations des VM Centos 7
+# Installations des VM CentOS 7
+# Configuration du vswitch
