@@ -8,8 +8,10 @@ Ensuite faite simplement l'installation recommandé.
 ## Qu'est ce qu'est ESXi
 ESXi est un hyperviseur. Un hyperviseur est un logiciel qui crée et exécute différente machine virtuel (VM). Cela permet ainsi de "créer" plusieurs ordinateurs qui partagent le même matériel.  
 Il existe deux type d'hyperviseurs:  
--  ### Les hyperviseurs de type 1
-L'hyperviseur natif (ou hyperviseur de type 1) remplacera l'OS.
+- ### Les hyperviseurs de type 1  
+L'hyperviseur natif (ou hyperviseur de type 1) est un hyperviseur qui remplacera l'OS.  
+- ### Les hyperviseurs de type 2  
+Les hyperviseurs de type 2 sont quand à de simple logiciels tournant sur votre machine (comme VMWare). Ils sont donc plus facile d'installation mais moins performants car ils ne sont pas maître de la machine et doivent se plier aux volontés de l'OS.
 ## Récupérer l'ISO
 Un ISO le fichier image permettant d'installer EXSi. 
 Pour récupérer gratuitement l'ISO et obtenir des guides sur l'installation et la configuration de se dernier rendez-vous [ici](https://customerconnect.vmware.com/en/evalcenter?p=free-esxi7).  
