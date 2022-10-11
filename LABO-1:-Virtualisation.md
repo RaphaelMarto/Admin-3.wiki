@@ -142,3 +142,14 @@ Maintenant connectez la machine dans les deux Vlan déjà créez comme vu préc�
 ![image](https://user-images.githubusercontent.com/62069633/194961327-04a0f670-b312-4c7b-9c78-6c59e0107617.png)
 
 3. Ici dans "Manuel" entrez les adresses IP ainsi que la passerelle (l'IP mise sur le router)
+L'IP de notre client se trouvant sur le VLAN 10 serra 192.168.10.1 et sa passerelle: 192.168.10.254.  
+L'IP de notre serveur se trouvant sur le VLAN 20 serra 192.168.20.1 et sa passerelle: 192.168.20.254.  
+
+4. Maintenant on va configurer les IP du router:
+Sur "ens192" on lui configurera l'IP 192.168.0.1.  
+Sur "Wired connection 1" qui est le VLAN 10 on lui configurera l'IP 192.168.10.254.  
+Sur "Wired connection 2" qui est le VLAN 20 on lui configurera l'IP 192.168.20.254.  
+
+5. Enfin on va désactiver sur toute nos machines leur firewall pour ouvrir tout les ports grâce aux commandes:  
+`systemctl disable firewalld` et `systemctl stop firewalld`.  
+on pourra les remettres plus tard après avoir analyser les ports que nous utilisons et en les whitelistant.
