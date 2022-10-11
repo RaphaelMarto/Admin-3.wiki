@@ -41,7 +41,7 @@ Vous pouvez à présent démarrer l'installation de votre machine une fois lanc�
 Ceci permet d'éviter qu'une partition nommer VMFSL prenne plus de 32 Go de placer et ne laisse donc pas assez de place pour nos machine futures.
 La suite est assez classique:  
 - Choisissez la un disque où installer EXSi (ici la partition précédemment défini)  
-- Choisissez un type de vlavier  
+- Choisissez un type de clavier  
 - Choisissez un mot de passe pour l'utilisateur root (admin)  
 # Installations des VM CentOS 7  
 Community Enterprise Operating System (ou CentOS) est une distribution Linux qui, comme son nom l'indique, est plutôt destiné aux entreprises. Ainsi ces plus grandes qualités sont:  
@@ -106,7 +106,7 @@ Deux versions de CentOS existe:
 13. Recommencez tout pour créer le service Web.
 # Configuration du vswitch
 
-1. Cliquez sur ajouter "un groupe de ports" dans le menus "Mise en réseau".
+1. Cliquez sur ajouter "un groupe de ports" dans le menu "Mise en réseau".
 
 ![](https://i.goopics.net/eskwuq.png)
 
@@ -128,7 +128,12 @@ Recréez une VM comme montrer précédemment
 
 ## Configurations pour pouvoir atteindre le serveur web.
 1. Sur nos machines entrez la commande `nmtui`.
+
+
 ![image](https://user-images.githubusercontent.com/62069633/194961121-630c7889-f66f-4b5d-8536-15d8af81d82c.png)
+
 2. Entrez sur enter et choisissez l'interface réseau "ens192" pour l'éditer.  
+
 ![image](https://user-images.githubusercontent.com/62069633/194961327-04a0f670-b312-4c7b-9c78-6c59e0107617.png)
+
 3. Ici dans "Manuel" entrez les adresses IP ainsi que la passerelle (l'IP mise sur le router)
