@@ -103,7 +103,7 @@ Deux versions de CentOS existe:
 
 ![](https://i.goopics.net/alm9pk.png)
 
-13. Recommencez tout pour créer le service Web.
+13. Recommencez tout pour créer le service Web et activer se dernier grâce à la commande `systemctl start httpd`.
 # Configuration du vswitch
 
 1. Cliquez sur ajouter "un groupe de ports" dans le menu "Mise en réseau".
