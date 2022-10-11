@@ -130,6 +130,7 @@ Et ajoutez `net.ipv4.ip_forward = 1` qui permet d'activer le routage.
 Entrez maintenant la commande `sysctl -p /etc/sysctl.conf`.  
 Enfin redémarrer le service network avec `service network restart`  
 
+Maintenant connectez la machine dans les deux Vlan déjà créez comme vu précédemment.  
 ## Configurations pour pouvoir atteindre le serveur web.
 1. Sur nos machines entrez la commande `nmtui`.
 
