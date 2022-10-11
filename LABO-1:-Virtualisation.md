@@ -124,7 +124,11 @@ Deux versions de CentOS existe:
 ![](https://i.goopics.net/etn71p.png)
 
 # Configuration du routeur
-Recréez une VM comme montrer précédemment
+Recréez une VM comme montrer précédemment.  
+Maintenant allez dans `/etc/sysctl.conf`  
+Et ajoutez `net.ipv4.ip_forward = 1` qui permet d'activer le routage.  
+Entrez maintenant la commande `sysctl -p /etc/sysctl.conf`.  
+Enfin redémarrer le service network avec `service network restart`  
 
 ## Configurations pour pouvoir atteindre le serveur web.
 1. Sur nos machines entrez la commande `nmtui`.
