@@ -54,6 +54,9 @@ Entrée vos identifiant pour arriver sur le tableau de bord.<br>
 Un clone est une copie exacte à un momment T (un clone fait 15h30 est techniquement différent d'un clone fait à 16h00) d'une autre VM. Elle va fonctionner indépendamment et  elle ne serra donc pas lié à ça VM d'origine. On peut la créer très simplement et sert principalement à faire des test sur la VM parente sans affecter cette dernière.  
 Un template est une VM que l'on à bloqué et qui ne peut plus être démmarer et modifié. On ne peut pas l'utiliser en tant que tel, elle ne sert qu'a créer d'autres VMs à mettre en déploimment. Il est aussi possible de créer des fichiers pour personnalisé une VM sur base du template.  
 On n'a pas utilisé le système de template car nous ne voulions que nos VM soient indépendante.
+
+## 2. Qu'est ce que les fonctionnalités DRS et HA que vous avez activé. Ces deux fonctions dépendent de vMotion, de quoi s'agit il?
+
 VMware High-Availability (HA) permet d'éviter qu'une Vm ne se lance pas dans un cluster.
 VMware HA va donc Monitorer toutes les VMs et redémarrer automatiquement une VM en cas de problème.
 
