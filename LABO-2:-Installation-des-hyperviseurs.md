@@ -51,8 +51,13 @@ Entrée vos identifiant pour arriver sur le tableau de bord.<br>
 
 # Questions
 ## 1. Quelle est la différence entre le clone de machines et les templates dans vcenter? Pourquoi les templates n'ont pas été utilisé dans ce cas?  
-Un clone est une copie exacte d'une autre VM qui va fonctionner indépendamment. Elle ne serra donc pas lié à ça VM d'origine.
-Un template est une image d'une VM. On ne peut pas l'utiliser en tant que tel, elle ne sert qu'a créer d'autres VM.
-## 2. Qu'est ce que les fonctionnalités DRS et HA que vous avez activé. Ces deux fonctions dépendent de vMotion, de quoi s'agit il?
+Un clone est une copie exacte à un momment T (un clone fait 15h30 est techniquement différent d'un clone fait à 16h00) d'une autre VM. Elle va fonctionner indépendamment et  elle ne serra donc pas lié à ça VM d'origine. On peut la créer très simplement et sert principalement à faire des test sur la VM parente sans affecter cette dernière.  
+Un template est une VM que l'on à bloqué et qui ne peut plus être démmarer et modifié. On ne peut pas l'utiliser en tant que tel, elle ne sert qu'a créer d'autres VMs à mettre en déploimment. Il est aussi possible de créer des fichiers pour personnalisé une VM sur base du template.  
+On n'a pas utilisé le système de template car nous ne voulions que nos VM soient indépendante.
+VMware High-Availability (HA) permet d'éviter qu'une Vm ne se lance pas dans un cluster.
+VMware HA va donc Monitorer toutes les VMs et redémarrer automatiquement une VM en cas de problème.
 
+VMware Distributed Resource Scheduler (DRS) permet de bien balancer les ressources dans un cluster. C'est lui qui va choisir sur quel machine physique notre VM va tourner pour avoir toutes les ressources nécéssaire.
+
+Vmotion est la technologie permettant de facilement et rapidement transférer une Vm d'un espace physique à un autre
 
