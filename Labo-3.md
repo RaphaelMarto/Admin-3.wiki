@@ -6,13 +6,14 @@
 ![image](https://user-images.githubusercontent.com/62069633/197806980-9b597583-04a6-41c1-b797-8686345490ec.png)
 Configurer un authorized access (groupe ID = 24, user = user-l24, secret = secret123456)
 ![image](https://user-images.githubusercontent.com/62069633/197808213-18b17c18-046b-4e27-91ec-f5422a7e6fec.png)
-5) Créer un target entre un portail (address ip et port) un group, une méthode d'auth (chap) et l'auth group qu'on vien de créer
-![image](https://user-images.githubusercontent.com/62069633/197808680-a104fc2a-4020-4284-af81-9478ac07c31d.png)
+![image](https://user-images.githubusercontent.com/62069633/197815185-2645b13f-5941-4ed6-8f19-3775dbfd9baf.png)
+5) Créer un target avec l'auth group qu'on vien de créer
+![image](https://user-images.githubusercontent.com/62069633/197815923-b19cdd97-fd28-400f-9328-c7a90fbcc29f.png)
 6) claim le disque (lun 1000 rpm et le reste défault)
-![image](https://user-images.githubusercontent.com/62069633/197808826-abbc0b7c-0f73-42d2-a1ff-f90a5ef69d6d.png)
+![image](https://user-images.githubusercontent.com/62069633/197817676-78baf281-aae8-4b89-b4b4-d8ceef0d01a4.png)
 7) lié le tout ensemble
 ![image](https://user-images.githubusercontent.com/62069633/197809188-7b095f20-bc01-4fea-a15c-108bffe35c8f.png)
-![image](https://user-images.githubusercontent.com/62069633/197809260-d0724b5a-4a43-4313-9f55-2710771b5f8d.png)
+![image](https://user-images.githubusercontent.com/62069633/197817914-1de2cee8-d632-41d3-9c12-e796551672ff.png)
 8) aller dans vcenter et ajouter un adaptateur à notre VM
 ![image](https://user-images.githubusercontent.com/62069633/197809843-9921dcc6-2238-4ca5-81f2-439566283c19.png)
 9) modifier l'auth
