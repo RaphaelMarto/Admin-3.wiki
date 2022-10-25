@@ -1,7 +1,7 @@
 1) Créer un Z volume sur le pool
 ![image](https://user-images.githubusercontent.com/62069633/197806786-fe84ffa9-a358-4a51-9bad-9a8b5c863146.png)
-2) Paramétrer le nouveau Z volume
-![image](https://user-images.githubusercontent.com/62069633/197807593-73499676-7639-4745-8615-7d176b210266.png)
+2) Paramétrer le nouveau Z volume avec un nom (database-l2.4) et lui assigner 250 GB
+![image](https://user-images.githubusercontent.com/62069633/197813652-41cb1147-e017-40c8-aef0-d6a706b00189.png)
 3) aller dans sharing
 ![image](https://user-images.githubusercontent.com/62069633/197806980-9b597583-04a6-41c1-b797-8686345490ec.png)
 4) sur cette page configurer un authorized acces
