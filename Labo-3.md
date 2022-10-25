@@ -19,7 +19,10 @@
 ![image](https://user-images.githubusercontent.com/62069633/197810266-47bf8d26-84e4-4369-80ac-d2e0cb0c2e4c.png)
 10) trouver automatiquement les disques en mettant le lien truenas
 ![image](https://user-images.githubusercontent.com/62069633/197810600-936cbae4-7812-43a0-a9c3-726c0537ed15.png)
-
+11) Vérifier que tout c'est bien passé en vérifiant que les Datatstore commun et privé apparaissent ici
+![image](https://user-images.githubusercontent.com/62069633/197811237-705b7ebd-fdde-4364-9716-a311cce351d8.png)
+12) Créer un data store dans le le cluster
+![image](https://user-images.githubusercontent.com/62069633/197811586-33301ec5-9d38-4aed-b9d9-e751204cb363.png)
 
 
 
