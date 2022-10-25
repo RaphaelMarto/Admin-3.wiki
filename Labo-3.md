@@ -1,0 +1,17 @@
+1) Créer un Z volume sur le pool
+![image](https://user-images.githubusercontent.com/62069633/197806786-fe84ffa9-a358-4a51-9bad-9a8b5c863146.png)
+2) Paramétrer le nouveau Z volume
+![image](https://user-images.githubusercontent.com/62069633/197807593-73499676-7639-4745-8615-7d176b210266.png)
+3) aller dans sharing
+![image](https://user-images.githubusercontent.com/62069633/197806980-9b597583-04a6-41c1-b797-8686345490ec.png)
+4) sur cette page configurer un authorized acces
+![image](https://user-images.githubusercontent.com/62069633/197808213-18b17c18-046b-4e27-91ec-f5422a7e6fec.png)
+5) Créer un target entre un portail (address ip et port) un group, une méthode d'auth (chap) et l'auth group qu'on vien de créer
+![image](https://user-images.githubusercontent.com/62069633/197808680-a104fc2a-4020-4284-af81-9478ac07c31d.png)
+6) claim le disque (lun 1000 rpm et le reste défault)
+![image](https://user-images.githubusercontent.com/62069633/197808826-abbc0b7c-0f73-42d2-a1ff-f90a5ef69d6d.png)
+7) lié le tout ensemble
+![image](https://user-images.githubusercontent.com/62069633/197809188-7b095f20-bc01-4fea-a15c-108bffe35c8f.png)
+![image](https://user-images.githubusercontent.com/62069633/197809260-d0724b5a-4a43-4313-9f55-2710771b5f8d.png)
+
+
