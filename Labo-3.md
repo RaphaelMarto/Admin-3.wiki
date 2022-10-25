@@ -13,5 +13,13 @@
 7) lié le tout ensemble
 ![image](https://user-images.githubusercontent.com/62069633/197809188-7b095f20-bc01-4fea-a15c-108bffe35c8f.png)
 ![image](https://user-images.githubusercontent.com/62069633/197809260-d0724b5a-4a43-4313-9f55-2710771b5f8d.png)
+8) aller dans vcenter et ajouter un adaptateur à notre VM
+![image](https://user-images.githubusercontent.com/62069633/197809843-9921dcc6-2238-4ca5-81f2-439566283c19.png)
+9) modifier l'auth
+![image](https://user-images.githubusercontent.com/62069633/197810266-47bf8d26-84e4-4369-80ac-d2e0cb0c2e4c.png)
+10) trouver automatiquement les disques en mettant le lien truenas
+![image](https://user-images.githubusercontent.com/62069633/197810600-936cbae4-7812-43a0-a9c3-726c0537ed15.png)
+
+
 
 
