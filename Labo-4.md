@@ -7,5 +7,8 @@ choisir vlan 101
 ![image](https://user-images.githubusercontent.com/62069633/200620327-42346a18-606d-4c23-97cc-06725e5e8760.png)
 
 settings machine -> port machine -> virtuel ExStudents  
+![image](https://user-images.githubusercontent.com/62069633/200625186-655c97b2-318f-40ac-8646-53820a5baffd.png)
+![image](https://user-images.githubusercontent.com/62069633/200625051-35272f8f-af02-4b09-8eeb-55e0f6af42a8.png)
+
 aller dans le esxi mise en réseau -> virtual switch (normalement managment network dans 101) -> Vm network -> mettre 103  
 Puis aller dans sécurité et accepter tout  
