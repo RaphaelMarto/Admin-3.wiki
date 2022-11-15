@@ -1,3 +1,4 @@
+# Désactivation du HA et du DRS  
 1) Créer un Z volume sur le pool
 ![image](https://user-images.githubusercontent.com/62069633/197806786-fe84ffa9-a358-4a51-9bad-9a8b5c863146.png)
 2) Paramétrer le nouveau Z volume avec un nom (database-l2.4) et lui assigner 250 GB
