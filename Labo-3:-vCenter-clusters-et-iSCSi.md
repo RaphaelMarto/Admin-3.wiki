@@ -38,8 +38,11 @@ Vérifier que tout c'est bien passé en vérifiant que les Datatstore commun et 
 ![image](https://user-images.githubusercontent.com/62069633/197811237-705b7ebd-fdde-4364-9716-a311cce351d8.png)
 Finalement nous allons créer un data store dans notre cluster pour que nos VMs ai accès à du stockage.
 Pour se faire sélectionner votre cluster -> action -> New Datastore  
+![image](https://user-images.githubusercontent.com/62069633/201932120-b88ec335-09a8-4b46-ae0c-d325f01ad49d.png)  
 Pour la configuration Choisissez juste le type VMFS et mettez votre propre LUN ID.
-![image](https://user-images.githubusercontent.com/62069633/197811586-33301ec5-9d38-4aed-b9d9-e751204cb363.png)
+![image](https://user-images.githubusercontent.com/62069633/201932179-b5e1fec1-42a1-449f-851e-ecb3f9fb70b8.png)  
+![image](https://user-images.githubusercontent.com/62069633/201932240-2a098910-f8b2-4274-b3c8-a357e22285ae.png)
+
 
 
 
