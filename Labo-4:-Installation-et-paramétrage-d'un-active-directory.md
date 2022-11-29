@@ -11,6 +11,7 @@ Sur la machine contenant notre ESX (pas celle qui se trouve dans le cluster) fai
 Action -> modifier les paramètres  
 <details>
 <summary>Photo</summary>
+<br>
 ![image](https://user-images.githubusercontent.com/62069633/204519744-886d0a0e-ce5d-47cf-9d79-d0e073cb4fdf.png) 
 </details> 
 Ensuite dans "Adaptateur réseau 1" sélectionner "Parcourir" Et choisissez "EsxStudents"
