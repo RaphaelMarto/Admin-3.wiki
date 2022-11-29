@@ -1,6 +1,11 @@
 # Un active directory c'est quoi?  
 # Prérequis
 # Installation d’un Domain Controller sur Windows Server
+## Connectez la VM de votre ESX sur le nouveau port group ‘EsxStudents’
+## Changez les paramètre du réseau de management de vos esx pour le mettre dans le
+VLAN 101
+## Créez un port group ‘ServersStudents’ sur vos hôtes ESX avec le VLAN ID 103
+## Modifiez votre vswitch pour autoriser les trois stratégies de sécurité
 # Gestion de l’AD avec la console ADUC
 
 aller sur vm -> webconsole    
