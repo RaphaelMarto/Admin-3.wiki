@@ -1,12 +1,20 @@
 # Introduction  
 Nous allons ici installer un active directory dans un domain controller. 
-Un domain controller (DC) est un serveur qui, comme son nom l'indique, contrôle les utilisateurs d'un domain en gérant notamment l'authentification des utilisateurs. C'est aussi  dans ce domain controller qu'est héberger l'active directory (AD), une base de données dans lequel sont répertorié toutes les ressources du réseaux, les utilisateurs et les différents accès. Ainsi les utilisateurs peuvent facilement trouver les ressources partagés et les admirateurs peuvent modérer et sécuriser le domain.
+Un domain controller (DC) est un serveur qui, comme son nom l'indique, contrôle les utilisateurs d'un domain en gérant notamment l'authentification des utilisateurs.  
+C'est aussi dans ce domain controller qu'est héberger l'active directory (AD), une base de données dans lequel sont répertorié toutes les ressources du réseaux, les utilisateurs et les différents accès. Ainsi les utilisateurs peuvent facilement trouver les ressources partagés et les admirateurs peuvent modérer et sécuriser le domain.
 # Prérequis
-# Installation d’un Domain Controller sur Windows Server
+Avant de commencer nous allons devoir faire quelques modification à notre infrastructure pour que le port 101 serve à gérer le résau et le 103 serve à la communication des nos futures machines vers notre ESX.
 ## Connectez la VM de votre ESX sur le nouveau port group ‘EsxStudents’
-Sur la machine (pas celle qui se trouve dans le cluster)
-Action -> modifier param
-![image](https://user-images.githubusercontent.com/62069633/204519744-886d0a0e-ce5d-47cf-9d79-d0e073cb4fdf.png)
+Ici nous paramétrons notre ESX pour que toutes les communications entre lui et l'ESX qui l'héberge passent par le port group ‘EsxStudents’, qui est un group port en mode trunk.  
+
+Sur la machine contenant notre ESX (pas celle qui se trouve dans le cluster) faite:  
+Action -> modifier les paramètres  
+<details>
+<summary>Photo</summary>
+![image](https://user-images.githubusercontent.com/62069633/204519744-886d0a0e-ce5d-47cf-9d79-d0e073cb4fdf.png) 
+</details> 
+Ensuite dans "Adaptateur réseau 1" sélectionner "Parcourir" Et choisissez "EsxStudents"
+
 ![image](https://user-images.githubusercontent.com/62069633/204519873-b4d6a24e-c0c8-484c-98fc-234c489faa05.png)
 ![image](https://user-images.githubusercontent.com/62069633/204519942-885bc07d-9a2a-4b3d-981d-ebd8f41b73f7.png)
 
@@ -14,6 +22,8 @@ Action -> modifier param
 
 ## Créez un port group ‘ServersStudents’ sur vos hôtes ESX avec le VLAN ID 103
 ## Modifiez votre vswitch pour autoriser les trois stratégies de sécurité
+# Installation d’un Domain Controller sur Windows Server
+
 # Gestion de l’AD avec la console ADUC
 
 aller sur vm -> webconsole    
