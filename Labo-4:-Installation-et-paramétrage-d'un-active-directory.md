@@ -36,28 +36,51 @@ Faites pareil pour modifier le groupe de port "VM network" mais mettez 103 dans 
 Pour se faire, toujours sur l'application web du ESX, dans: "Mise en réseau" -> "Commutateurs virtuels" -> "vSwitch0" -> "Modifier les paramètres" -> "Sécurité", cochez "Accepter" pour les trois stratégies et enregistrer les modifications.  
 
 # Installation d’un Domain Controller sur Windows Server  
+## Installation de la VM
 Nous allons maintenant installer un Domain Controller qui nous servira à contrôler notre futur parc de machines. Un Domain Controller étant en réalité un simple serveur nous allons tout d'abord créer une VM avec comme OS Windows Server.  
 Pour se faire, sur l'application web du ESX, aller dans "Machines virtuelles" et cliquer sur "Créer/Enregistrer une VM".  
 Dans le premier menu laisser tout par défaut.  
 Dans le deuxième menu renseigner:  
-- Nom: Domain Controller
+- Nom: DC
 - Compatibilité: Machine virtuelle ESXI 7.0 U2
 - Famille: Windows
-- Version: Microsoft Windows Server 2022 (64bits)
+- Version: Microsoft Windows Server 2022 (64bits)  
+
+Dans le troisième Menu sélectionner le Datastore 3.  
+Dans le quatrième menu aller dans "ISO" et sélectionner le fichier "SERVER_EVAL_x64FRE_en-us.iso" et renseigner ensuite les caractéristiques du matériel virtuel:  
+- CPU: 2  
+- Mémoire: 2Go  
+- Disque dur 1: 60Go  
+- Adapteur réseau 1: VM Network (ne pas oublier de cocher la case "Connecter")  
+Dans le cinquième menu accepter valider.
+
+Lancer ensuite la machine. Paramétrez comme vous voulez la machine (langue, clavier,...) mais lorsque vous arrivez sur la fenêtre "Microsoft Server Operating System Setup", choisissez bien "Windows Server 2022 Standard Evaluation **(Desktop Experience)**" qui est la version avec l'interface graphique.  
+Continuez ensuite l'installation classique jusqu'à la fin (mdp: ).
+
+## Configuration du DC  
+Pour que notre Windows server deviennent réellement un DC il va falloir le configurer comme tel. Pour se faire:  
+
+### Installer VMware Tools
+VMware Tools permet de débloquer de nouvelles fonctionnalités pour un meilleur managment.
+Pour installer VMware Tools le plus simple est de revenir sur notre hyperviseur, cliquer sur notre machine puis "Action" -> "SE invité" -> "Installer VMware Tools".
+Retourner ensuite à l'intérieur de la VM et aller dans l'explorateur de fichier. Dans "DVD Drive" se trouve le programme VMware Tools, il vous suffit alors de double cliquer dessus pour lancer l'installation. Dans la fenêtre "Sélectionner le type d'installation" rester sur Typique et cliquer sur suivant. A la fin de l'installation n'oubliez pas de redémarrer le système comme demandé. 
+
+### Changer le nom du serveur  
+
+Pour se faire faite un clique droit sur le logo Windows en bas à gauche puis aller dans "System".  
+Aller ensuite dans "About" -> "Rename this PC" et renommez le en DC-24.
+
+### Configurer le bon fuseau horaire  
+
+Pour se faire faite un clique droit sur le logo Windows en bas à gauche puis aller dans "Parameter".
+Dans "Time & Language" -> "Date & Time" choisissez le fuseau horaire correspondant à Brussels soit UTC+01:00.
+
+### Configurer l'adresse IP  
+
+Faite un clique droit sur l'icone de connexion Ethernet en bas à droite ![image](https://user-images.githubusercontent.com/62069633/204578759-22bfd2ba-a84a-43c5-b6ce-f5ec622f0ab3.png) et cliquer sur "open parameter". De là cliquer sur "Properties" et renseigner l'IP (10.128.3.140) et la passerelle par défaut (10.128.3.1).
+
+### 
+
 
 # Gestion de l’AD avec la console ADUC
 
-aller sur vm -> webconsole    
-Configure réseau management
-![image](https://user-images.githubusercontent.com/62069633/200620175-143541be-8cac-4d37-8a17-0fec41b81164.png)
-![image](https://user-images.githubusercontent.com/62069633/200620241-cfda7c61-1254-44f9-af6f-c160dbf820c8.png)
-  
-choisir vlan 101  
-![image](https://user-images.githubusercontent.com/62069633/200620327-42346a18-606d-4c23-97cc-06725e5e8760.png)
-
-settings machine -> port machine -> virtuel ExStudents  
-![image](https://user-images.githubusercontent.com/62069633/200625186-655c97b2-318f-40ac-8646-53820a5baffd.png)
-![image](https://user-images.githubusercontent.com/62069633/200625051-35272f8f-af02-4b09-8eeb-55e0f6af42a8.png)
-
-aller dans le esxi mise en réseau -> virtual switch (normalement managment network dans 101) -> Vm network -> mettre 103  
-Puis aller dans sécurité et accepter tout  
