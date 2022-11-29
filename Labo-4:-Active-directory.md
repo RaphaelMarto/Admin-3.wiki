@@ -1,3 +1,8 @@
+# Un active directory c'est quoi?  
+# Prérequis
+# Installation d’un Domain Controller sur Windows Server
+# Gestion de l’AD avec la console ADUC
+
 aller sur vm -> webconsole    
 Configure réseau management
 ![image](https://user-images.githubusercontent.com/62069633/200620175-143541be-8cac-4d37-8a17-0fec41b81164.png)
