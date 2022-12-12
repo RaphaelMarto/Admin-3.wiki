@@ -1,13 +1,13 @@
 # Introduction  
 Nous allons ici installer un active directory dans un domain controller. 
 Un domain controller (DC) est un serveur qui, comme son nom l'indique, contrôle les utilisateurs d'un domain en gérant notamment l'authentification des utilisateurs.  
-C'est aussi dans ce domain controller qu'est héberger l'active directory (AD), une base de données dans lequel sont répertorié toutes les ressources du réseaux, les utilisateurs et les différents accès. Ainsi les utilisateurs peuvent facilement trouver les ressources partagés et les admirateurs peuvent modérer et sécuriser le domain.
+C'est aussi dans ce domain controller qu'est héberger l'active directory (AD), une base de données dans lequel sont répertorié toutes les ressources du réseau, les utilisateurs et les différents accès. Ainsi les utilisateurs peuvent facilement trouver les ressources partagées et les admirateurs peuvent modérer et sécuriser le domaine.
 # Prérequis
-Avant de commencer nous allons devoir faire quelques modification à notre infrastructure pour que le port 101 seve à gérer le réseau et le 103 serve à la communication des nos futures machines vers notre ESX.
+Avant de commencer nous allons devoir faire quelques modifications à notre infrastructure pour que le port 101 serve à gérer le réseau et le 103 serve à la communication de nos futures machines vers notre ESX.
 ## Connectez la VM de votre ESX sur le nouveau port group ‘EsxStudents’
 Ici nous paramétrons notre ESX pour que toutes les communications entre lui et l'ESX qui l'héberge passent par le port group ‘EsxStudents’, qui est un group port en mode trunk.  
 
-Sur la machine contenant notre ESX (pas celle qui se trouve dans le cluster) faite:  
+Sur la machine contenant notre ESX (pas celle qui se trouve dans le cluster) faite :  
 Action -> modifier les paramètres  
 <details>
 <summary>Photos : </summary>
@@ -25,36 +25,36 @@ Ensuite dans "Adaptateur réseau 1" sélectionner "Parcourir" Et choisissez "Esx
 
 </details>  
 
-## Changez les paramètre du réseau de management de vos esx pour le mettre dans le VLAN 101  
-Connectez vous à l'adresse IP indiqué par votre ESX quand vous ouvrez une console web dessus.
+## Changez les paramètres du réseau de management de vos esx pour le mettre dans le VLAN 101  
+Connectez-vous à l'adresse IP indiqué par votre ESX quand vous ouvrez une console web dessus.
 Allez dans "Mise en réseau" -> "Groupes de ports" -> "Managment Network" -> "Action" -> "Modifier les paramètres" et dans "ID du VLAN" mettez 101  
 
 ## Créez un port group ‘ServersStudents’ sur vos hôtes ESX avec le VLAN ID 103  
 Faites pareil pour modifier le groupe de port "VM network" mais mettez 103 dans "ID du VLAN" et renommez le "ServerStudents"  
 
 ## Modifiez votre vswitch pour autoriser les trois stratégies de sécurité
-Pour se faire, toujours sur l'application web du ESX, dans: "Mise en réseau" -> "Commutateurs virtuels" -> "vSwitch0" -> "Modifier les paramètres" -> "Sécurité", cochez "Accepter" pour les trois stratégies et enregistrer les modifications.  
+Pour se faire, toujours sur l'application web du ESX, dans : "Mise en réseau" -> "Commutateurs virtuels" -> "vSwitch0" -> "Modifier les paramètres" -> "Sécurité", cochez "Accepter" pour les trois stratégies et enregistrer les modifications.  
 
 # Installation d’un Domain Controller sur Windows Server  
 ## Installation de la VM
 Nous allons maintenant installer un Domain Controller qui nous servira à contrôler notre futur parc de machines. Un Domain Controller étant en réalité un simple serveur nous allons tout d'abord créer une VM avec comme OS Windows Server.  
 Pour se faire, sur l'application web du ESX, aller dans "Machines virtuelles" et cliquer sur "Créer/Enregistrer une VM".  
 Dans le premier menu laisser tout par défaut.  
-Dans le deuxième menu renseigner:  
-- Nom: DC
-- Compatibilité: Machine virtuelle ESXI 7.0 U2
-- Famille: Windows
+Dans le deuxième menu renseigner :  
+- Nom : DC
+- Compatibilité : Machine virtuelle ESXI 7.0 U2
+- Famille : Windows
 - Version: Microsoft Windows Server 2022 (64bits)  
 
 Dans le troisième Menu sélectionner le Datastore 3.  
-Dans le quatrième menu aller dans "ISO" et sélectionner le fichier "SERVER_EVAL_x64FRE_en-us.iso" et renseigner ensuite les caractéristiques du matériel virtuel:  
+Dans le quatrième menu aller dans "ISO" et sélectionner le fichier "SERVER_EVAL_x64FRE_en-us.iso" et renseigner ensuite les caractéristiques du matériel virtuel :  
 - CPU: 2  
-- Mémoire: 2Go  
+- Mémoire : 2Go  
 - Disque dur 1: 60Go  
 - Adapteur réseau 1: VM Network (ne pas oublier de cocher la case "Connecter")  
 Dans le cinquième menu accepter valider.
 
-Lancer ensuite la machine. Paramétrez comme vous voulez la machine (langue, clavier,...) mais lorsque vous arrivez sur la fenêtre "Microsoft Server Operating System Setup", choisissez bien "Windows Server 2022 Standard Evaluation **(Desktop Experience)**" qui est la version avec l'interface graphique.  
+Lancer ensuite la machine. Paramétrez comme vous voulez la machine (langue, clavier, ...) mais lorsque vous arrivez sur la fenêtre "Microsoft Server Operating System Setup", choisissez bien "Windows Server 2022 Standard Evaluation **(Desktop Experience)**" qui est la version avec l'interface graphique.  
 Continuez ensuite l'installation classique jusqu'à la fin (mdp: ).
 <details>
 <summary>Photos : </summary>
@@ -72,10 +72,10 @@ Continuez ensuite l'installation classique jusqu'à la fin (mdp: ).
 </details>  
 
 ## Configuration du DC  
-Pour que notre Windows server deviennent réellement un DC il va falloir le configurer comme tel. Pour se faire:  
+Pour que notre Windows server deviennent réellement un DC il va falloir le configurer comme tel. Pour se faire :  
 
 ### Installer VMware Tools
-VMware Tools permet de débloquer de nouvelles fonctionnalités pour un meilleur managment.
+VMware Tools permet de débloquer de nouvelles fonctionnalités pour un meilleur management.
 Pour installer VMware Tools le plus simple est de revenir sur notre hyperviseur, cliquer sur notre machine puis "Action" -> "SE invité" -> "Installer VMware Tools".
 Retourner ensuite à l'intérieur de la VM et aller dans l'explorateur de fichier. Dans "DVD Drive" se trouve le programme VMware Tools, il vous suffit alors de double cliquer dessus pour lancer l'installation. Dans la fenêtre "Sélectionner le type d'installation" rester sur Typique et cliquer sur suivant. A la fin de l'installation n'oubliez pas de redémarrer le système comme demandé. 
 
@@ -86,17 +86,17 @@ Retourner ensuite à l'intérieur de la VM et aller dans l'explorateur de fichie
 </details>  
 ### Changer le nom du serveur  
 
-Pour se faire faite un clique droit sur le logo Windows en bas à gauche puis aller dans "System".  
+Pour se faire faite un clic droit sur le logo Windows en bas à gauche puis aller dans "System".  
 Aller ensuite dans "About" -> "Rename this PC" et renommez le en DC-24.
 
 ### Configurer le bon fuseau horaire  
 
-Pour se faire faite un clique droit sur le logo Windows en bas à gauche puis aller dans "Parameter".
+Pour se faire faite un clic droit sur le logo Windows en bas à gauche puis aller dans "Parameter".
 Dans "Time & Language" -> "Date & Time" choisissez le fuseau horaire correspondant à Brussels soit UTC+01:00.
 
 ### Configurer l'adresse IP  
 
-Faite un clique droit sur l'icone de connexion Ethernet en bas à droite ![image](https://user-images.githubusercontent.com/62069633/204578759-22bfd2ba-a84a-43c5-b6ce-f5ec622f0ab3.png) et cliquer sur "open parameter". De là cliquer sur "Properties" et renseigner l'IP (10.128.3.140) et la passerelle par défaut (10.128.3.1).
+Faite un clic droit sur l'icône de connexion Ethernet en bas à droite ![image](https://user-images.githubusercontent.com/62069633/204578759-22bfd2ba-a84a-43c5-b6ce-f5ec622f0ab3.png) et cliquer sur "open parameter". De là cliquer sur "Properties" et renseigner l'IP (10.128.3.140) et la passerelle par défaut (10.128.3.1).
 
 ### Configurer des rôles du AD  
 Maintenant on va configurer le server pour qu'ils remplissent les différents rôles qu'on lui demande.  
@@ -114,7 +114,7 @@ Cliquer ensuite sur "add a new forest" et entrer le nom de domaine (ici L2-4.lab
 Faite Next et sélectionner "DNS", "GC" et mettez un mot de passe (Admin123%).
 
 <details> 
-<summary> Qu'est ce qu'un GC? </summary>  
+<summary> Qu'est-ce qu'un GC? </summary>  
 
 Un GC ou Catalogue Global, fournit un catalogue de tous les objets de chaque domaine d'une forêt et permet donc une recherche plus rapide des objets.
 
@@ -132,9 +132,10 @@ Pour accéder à la console ADUC aller dans l'application "Server Manager" aller
 ![image](https://user-images.githubusercontent.com/62069633/207136466-754ad61c-685e-43ce-bdb0-aeabde8c57f0.png)
 
 </details>  
+
 ## Création de nouvelles OU
 
-Dans la console ADUC faites un clique droit sur votre domaine précédemment créer et sélectionner "New" -> "Organisational Unit". Nommer le "utilisateurs" puis recommencer l'opération deux fois en nommant l'OU "groupes" puis en la nommant "ordinateurs".
+Dans la console ADUC faites un clic droit sur votre domaine précédemment créer et sélectionner "New" -> "Organisational Unit". Nommer le "utilisateurs" puis recommencer l'opération deux fois en nommant l'OU "groupes" puis en la nommant "ordinateurs".
 <details>
 <summary>Photos : </summary>
 
@@ -143,15 +144,15 @@ Dans la console ADUC faites un clique droit sur votre domaine précédemment cr�
 
 </details>  
 <details> 
-<summary> Qu'est ce qu'un OU? </summary>  
+<summary> Qu'est-ce qu'un OU? </summary>  
 
-Un OU ou Organisational Unit se comporte comme un répertoire et contients des utilisateurs, des groupes et des ordinateurs.
+Un OU ou Organisational Unit se comporte comme un répertoire et contient des utilisateurs, des groupes et des ordinateurs.
 
 </details> 
 
-## Création d'un nouvel utilisateurs
-Dans la console ADUC faites un clique droit sur l'OU "utilisateur" -> "New" -> "User".  
-Entrer maintenant les données de votre utilisateur puis faites "Next" et donner lui un mot de passe par défault et cochez la case "User must change password si cela vous semble approprié".  
+## Création d’un nouvel utilisateur
+Dans la console ADUC faites un clic droit sur l'OU "utilisateur" -> "New" -> "User".  
+Entrer maintenant les données de votre utilisateur puis faites "Next" et donner lui un mot de passe par défaut et cochez la case "User must change password si cela vous semble approprié".  
 
 <details>
 <summary>Photos : </summary>
@@ -163,7 +164,7 @@ Entrer maintenant les données de votre utilisateur puis faites "Next" et donner
 </details>  
 
 ## Création d'un nouveau groupe  
-Dans la console ADUC faites un clique droit sur l'OU "groupes" -> "New" -> "Group". 
+Dans la console ADUC faites un clic droit sur l'OU "groupes" -> "New" -> "Group". 
 Entrer le nom du groupe et laisser le reste des options par défault.
 <details>
 <summary>Photos : </summary>
@@ -174,8 +175,8 @@ Entrer le nom du groupe et laisser le reste des options par défault.
 </details> 
 
 ## Ajout d'un utilisateur dans un groupes
-Dans la console ADUC aller dans l'OU "utilisateurs" puis faites un clique droit sur votre utilisateur -> "Add to a group...".  
-Sélectionner maintenant le groupe au quel vous voulez assignez votre user en vous aidant de l'outil de recherche.  
+Dans la console ADUC aller dans l'OU "utilisateurs" puis faites un clic droit sur votre utilisateur -> "Add to a group...".  
+Sélectionner maintenant le groupe auquel vous voulez assignez votre user en vous aidant de l'outil de recherche.  
 
 <details>
 <summary>Photos : </summary>
@@ -188,7 +189,7 @@ Sélectionner maintenant le groupe au quel vous voulez assignez votre user en vo
 Créer une nouvelle VM avec VMWare tools comme vu plus haut dans "Installation de la VM".
 Ensuite pour la connecter au domaine faite "windows" -> taper "Advanced system settings" -> "Change..." -> cocher ensuite la case "domain" et rentrer le nom de votre domaine.  
 
-Ensuite connectez vous avec le compte précédemment créer. L'ordinateur vous demandera ensuite un redémarrage que vous devrez effectuer.
+Ensuite connectez-vous avec le compte précédemment créer. L'ordinateur vous demandera ensuite un redémarrage que vous devrez effectuer.
 
 <details>
 <summary>Photos : </summary>
@@ -208,13 +209,14 @@ Aller ensuite dans "Forest: _votre domaine_" -> "Domains" -> "_Votre domaine_" -
 
 # Connexion par VPN  
 ## Sur l'AD
-Pour active le RDP[^1] sur l'AD aller dans l'application "Server Manager" -> "Local Server".
+Pour active le RDP [^1] sur l'AD aller dans l'application "Server Manager" -> "Local Server".
 Cliquer sur le "Disabled" à côté de "Remote Desktop".  
 Aller dans "Remote" et cocher "Allow remote connexions to this computer"
 
-## Sur l'ordinateur d'un utilisateur[^2] (
-Pour active le RDP[^1] sur l'ordinateur d'un utilisateur faite windows -> taper "Paramètres" -> "Système" -> "Bureau à distance".  
-Activer ensuite le Bureau à distance et cliquer sur "Sélectionner des utilisateurs qui peuvent accéder à distance à ce PC" et choissisez quels utilisateurs y auront accès.
+## Sur l'ordinateur d'un utilisateur [^2] 
+Pour active le RDP [^1] sur l'ordinateur d'un utilisateur faite windows -> taper "Paramètres" -> "Système" -> "Bureau à distance".  
+Activer ensuite le Bureau à distance et cliquer sur "Sélectionner des utilisateurs qui peuvent accéder à distance à ce PC" et choisissez quels utilisateurs y auront accès.
 
 [^1]: Remote Desktop Protocol (RDP) est un protocole qui permet à un utilisateur de se connecter sur un serveur exécutant Microsoft Terminal Services. -Wikipédia
-[^2]: Documentation réalisé sur base de [ce site](https://learn.microsoft.com/fr-fr/windows-server/remote/remote-desktop-services/clients/remote-desktop-allow-access) mais sans implémentation car nous n'avion pas d'OS de Windows "normal" à disposition. 
+
+[^2]: Documentation réalisé sur base de [ce site](https://learn.microsoft.com/fr-fr/windows-server/remote/remote-desktop-services/clients/remote-desktop-allow-access) mais sans implémentation car nous n'avion pas d'OS de Windows "normal" à disposition.
