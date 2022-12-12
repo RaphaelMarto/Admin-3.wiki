@@ -56,6 +56,20 @@ Dans le cinquième menu accepter valider.
 
 Lancer ensuite la machine. Paramétrez comme vous voulez la machine (langue, clavier,...) mais lorsque vous arrivez sur la fenêtre "Microsoft Server Operating System Setup", choisissez bien "Windows Server 2022 Standard Evaluation **(Desktop Experience)**" qui est la version avec l'interface graphique.  
 Continuez ensuite l'installation classique jusqu'à la fin (mdp: ).
+<details>
+<summary>Photos : </summary>
+
+![image](https://user-images.githubusercontent.com/62069633/207154726-fe4c080a-d744-453b-b300-ba05e1d502e1.png)
+![image](https://user-images.githubusercontent.com/62069633/207154871-f3595098-f7c9-4436-bbfc-c9e6bac8f7e4.png)
+![image](https://user-images.githubusercontent.com/62069633/207154883-a0c6254b-84e8-4ecd-a698-2d05cc64c8d1.png)
+![image](https://user-images.githubusercontent.com/62069633/207154901-27d9caa5-1a89-4824-a2ac-3cb8bd320f84.png)
+![image](https://user-images.githubusercontent.com/62069633/207154907-2c1122f8-06e1-4bc1-b891-15afc0d92024.png)
+![image](https://user-images.githubusercontent.com/62069633/207154939-c510273c-37de-4ce4-a5be-a7fba8612ca6.png)
+![image](https://user-images.githubusercontent.com/62069633/207154950-80fd31ef-855d-4fed-b7c2-ae44619d9f4d.png)
+![image](https://user-images.githubusercontent.com/62069633/207154966-e32965ce-059f-4499-aad3-08acc6afe9e5.png)
+![image](https://user-images.githubusercontent.com/62069633/207154985-1ef052a8-9944-4055-a8c1-83d60bfc51fe.png)
+
+</details>  
 
 ## Configuration du DC  
 Pour que notre Windows server deviennent réellement un DC il va falloir le configurer comme tel. Pour se faire:  
@@ -65,6 +79,11 @@ VMware Tools permet de débloquer de nouvelles fonctionnalités pour un meilleur
 Pour installer VMware Tools le plus simple est de revenir sur notre hyperviseur, cliquer sur notre machine puis "Action" -> "SE invité" -> "Installer VMware Tools".
 Retourner ensuite à l'intérieur de la VM et aller dans l'explorateur de fichier. Dans "DVD Drive" se trouve le programme VMware Tools, il vous suffit alors de double cliquer dessus pour lancer l'installation. Dans la fenêtre "Sélectionner le type d'installation" rester sur Typique et cliquer sur suivant. A la fin de l'installation n'oubliez pas de redémarrer le système comme demandé. 
 
+<details>
+<summary>Photos : </summary>
+
+![image](https://user-images.githubusercontent.com/62069633/207155098-05ebe99b-26a2-4602-89ce-f364ce680a79.png)
+</details>  
 ### Changer le nom du serveur  
 
 Pour se faire faite un clique droit sur le logo Windows en bas à gauche puis aller dans "System".  
@@ -166,5 +185,36 @@ Sélectionner maintenant le groupe au quel vous voulez assignez votre user en vo
 </details> 
 
 ## Ajouter un poste client dans le sous-réseau de l'AD
+Créer une nouvelle VM avec VMWare tools comme vu plus haut dans "Installation de la VM".
+Ensuite pour la connecter au domaine faite "windows" -> taper "Advanced system settings" -> "Change..." -> cocher ensuite la case "domain" et rentrer le nom de votre domaine.  
+
+Ensuite connectez vous avec le compte précédemment créer. L'ordinateur vous demandera ensuite un redémarrage que vous devrez effectuer.
+
+<details>
+<summary>Photos : </summary>
+
+![image](https://user-images.githubusercontent.com/62069633/207157210-423ea3f7-2043-49dd-b3d4-0426b8eec776.png)
+![image](https://user-images.githubusercontent.com/62069633/207157106-ac2f4936-035e-4f77-8e96-6179abdb5d7b.png)
+![image](https://user-images.githubusercontent.com/62069633/207157118-eddaf210-0401-4aa3-bb2f-ac164f6fd2ff.png)
+![image](https://user-images.githubusercontent.com/62069633/207157131-c660fd1e-edf1-4e88-b08b-2b357d156c22.png)
+![image](https://user-images.githubusercontent.com/62069633/207157145-f76953bd-fcc4-4f70-a44b-8b9809f09bb7.png)
 
 
+</details> 
+
+# Modifier la politique de mots de passes  
+Commencer par aller sur votre DC puis faites "windows" -> tapper "gpmc.msc" -> enter.  
+Aller ensuite dans "Forest: _votre domaine_" -> "Domains" -> "_Votre domaine_" -> clic droit sur "Default Domain Policy" -> "Edit...".  
+
+# Connexion par VPN  
+## Sur l'AD
+Pour active le RDP[^1] sur l'AD aller dans l'application "Server Manager" -> "Local Server".
+Cliquer sur le "Disabled" à côté de "Remote Desktop".  
+Aller dans "Remote" et cocher "Allow remote connexions to this computer"
+
+## Sur l'ordinateur d'un utilisateur[^2] (
+Pour active le RDP[^1] sur l'ordinateur d'un utilisateur faite windows -> taper "Paramètres" -> "Système" -> "Bureau à distance".  
+Activer ensuite le Bureau à distance et cliquer sur "Sélectionner des utilisateurs qui peuvent accéder à distance à ce PC" et choissisez quels utilisateurs y auront accès.
+
+[^1]: Remote Desktop Protocol (RDP) est un protocole qui permet à un utilisateur de se connecter sur un serveur exécutant Microsoft Terminal Services. -Wikipédia
+[^2]: Documentation réalisé sur base de [ce site](https://learn.microsoft.com/fr-fr/windows-server/remote/remote-desktop-services/clients/remote-desktop-allow-access) mais sans implémentation car nous n'avion pas d'OS de Windows "normal" à disposition. 
