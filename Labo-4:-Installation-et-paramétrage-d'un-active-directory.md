@@ -142,3 +142,29 @@ Entrer maintenant les données de votre utilisateur puis faites "Next" et donner
 ![image](https://user-images.githubusercontent.com/62069633/207136991-eb41c4c3-eee9-4ae4-b384-1886c7e94b0f.png)
 
 </details>  
+
+## Création d'un nouveau groupe  
+Dans la console ADUC faites un clique droit sur l'OU "groupes" -> "New" -> "Group". 
+Entrer le nom du groupe et laisser le reste des options par défault.
+<details>
+<summary>Photos : </summary>
+
+![image](https://user-images.githubusercontent.com/62069633/207137439-db630869-d377-4a24-92d6-f2d2ae5e6129.png)
+![image](https://user-images.githubusercontent.com/62069633/207137453-5ce4794a-c0a2-4bb0-a4a2-c8abeb09b35e.png)
+
+</details> 
+
+## Ajout d'un utilisateur dans un groupes
+Dans la console ADUC aller dans l'OU "utilisateurs" puis faites un clique droit sur votre utilisateur -> "Add to a group...".  
+Sélectionner maintenant le groupe au quel vous voulez assignez votre user en vous aidant de l'outil de recherche.  
+
+<details>
+<summary>Photos : </summary>
+
+![image](https://user-images.githubusercontent.com/62069633/207138241-49a3430f-3b97-46d6-8e7a-e0308f727cd3.png)
+
+</details> 
+
+## Ajouter un poste client dans le sous-réseau de l'AD
+
+
