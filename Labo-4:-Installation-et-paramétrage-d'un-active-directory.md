@@ -79,7 +79,15 @@ Dans "Time & Language" -> "Date & Time" choisissez le fuseau horaire corresponda
 
 Faite un clique droit sur l'icone de connexion Ethernet en bas à droite ![image](https://user-images.githubusercontent.com/62069633/204578759-22bfd2ba-a84a-43c5-b6ce-f5ec622f0ab3.png) et cliquer sur "open parameter". De là cliquer sur "Properties" et renseigner l'IP (10.128.3.140) et la passerelle par défaut (10.128.3.1).
 
-### 
+### Configurer des rôles du AD  
+Maintenant on va configurer le server pour qu'ils remplissent les différents rôles qu'on lui demande.  
+Pour se faire ouvrer l'application "Server Manager" en appuyant sur la touche windows -> écrier "Server Manager" -> enter.  
+Maintenant aller sur "Manage" -> "Add Roles and Features".  
+Dans la fenêtre "Installation Type" sélectionner "role-based".  
+Dans la fenêtre "Server Rôles" cochez la case "Active Directory Domain Service", "DHCP Server" et "DNS Server". Lorsque vous cocherez une case une fenêtre apparaitra cochez alors la case "Include management tools" et appuyer sur "Adds features".  
+Toujours sur la même page dérouler le menu "File and storage Services" -> "File" ->
+
+
 
 
 # Gestion de l’AD avec la console ADUC
