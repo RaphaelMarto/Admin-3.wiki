@@ -85,10 +85,60 @@ Pour se faire ouvrer l'application "Server Manager" en appuyant sur la touche wi
 Maintenant aller sur "Manage" -> "Add Roles and Features".  
 Dans la fenêtre "Installation Type" sélectionner "role-based".  
 Dans la fenêtre "Server Rôles" cochez la case "Active Directory Domain Service", "DHCP Server" et "DNS Server". Lorsque vous cocherez une case une fenêtre apparaitra cochez alors la case "Include management tools" et appuyer sur "Adds features".  
-Toujours sur la même page dérouler le menu "File and storage Services" -> "File" ->
+Toujours sur la même page dérouler le menu "File and storage Services" -> "File an iSCSI Services" -> cocher "DFS Namespaces" et "DFS Repliation".  
+Ensuite faites Next jusqu'à voire le bouton "Install" et terminé l'installations des différents modules sélectionnés. 
 
+### Promotion du server en Domain Controller
 
+Toujours sur l'application "Server Manager" cliquer sur le drapeau jaune en haut à droite et sélectionner "Promote server to domain controller".  
+Cliquer ensuite sur "add a new forest" et entrer le nom de domaine (ici L2-4.lab).  
+Faite Next et sélectionner "DNS", "GC" et mettez un mot de passe (Admin123%).
+
+<details> 
+<summary> Qu'est ce qu'un GC? </summary>  
+
+Un GC ou Catalogue Global, fournit un catalogue de tous les objets de chaque domaine d'une forêt et permet donc une recherche plus rapide des objets.
+
+</details> 
+
+Faites Next jusqu'à arriver au bouton "Install" et normalement le serveur devrait redémarrer à la fin de l'installation.
 
 
 # Gestion de l’AD avec la console ADUC
 
+Pour accéder à la console ADUC aller dans l'application "Server Manager" aller dans "Tools" -> "Active Directory Users and Computers". 
+<details>
+<summary>Photos : </summary>
+
+![image](https://user-images.githubusercontent.com/62069633/207136466-754ad61c-685e-43ce-bdb0-aeabde8c57f0.png)
+
+</details>  
+## Création de nouvelles OU
+
+Dans la console ADUC faites un clique droit sur votre domaine précédemment créer et sélectionner "New" -> "Organisational Unit". Nommer le "utilisateurs" puis recommencer l'opération deux fois en nommant l'OU "groupes" puis en la nommant "ordinateurs".
+<details>
+<summary>Photos : </summary>
+
+![image](https://user-images.githubusercontent.com/62069633/207136569-e43783d3-c0af-46cd-924e-8ef41d80201b.png)
+![image](https://user-images.githubusercontent.com/62069633/207136591-46e25415-814b-459a-be1d-e2a285f7765a.png)
+
+</details>  
+<details> 
+<summary> Qu'est ce qu'un OU? </summary>  
+
+Un OU ou Organisational Unit se comporte comme un répertoire et contients des utilisateurs, des groupes et des ordinateurs.
+
+</details> 
+
+## Création d'un nouvel utilisateurs
+Dans la console ADUC faites un clique droit sur l'OU "utilisateur" -> "New" -> "User".  
+Entrer maintenant les données de votre utilisateur puis faites "Next" et donner lui un mot de passe par défault et cochez la case "User must change password si cela vous semble approprié".  
+
+<details>
+<summary>Photos : </summary>
+
+![image](https://user-images.githubusercontent.com/62069633/207136975-09d25589-8a18-4da4-9ec0-1f2cef578d56.png)
+![image](https://user-images.githubusercontent.com/62069633/207136983-77c9dec1-1021-4a3f-abc9-4345ce953cbb.png)
+![image](https://user-images.githubusercontent.com/62069633/207136991-eb41c4c3-eee9-4ae4-b384-1886c7e94b0f.png)
+
+</details>  
