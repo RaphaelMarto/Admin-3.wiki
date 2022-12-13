@@ -1,11 +1,11 @@
 # Introduction  
 Nous allons ici installer un active directory dans un domain controller. 
 Un domain controller (DC) est un serveur qui, comme son nom l'indique, contrôle les utilisateurs d'un domain en gérant notamment l'authentification des utilisateurs.  
-C'est aussi dans ce domain controller qu'est héberger l'active directory (AD), une base de données dans lequel sont répertorié toutes les ressources du réseau, les utilisateurs et les différents accès. Ainsi les utilisateurs peuvent facilement trouver les ressources partagées et les admirateurs peuvent modérer et sécuriser le domaine.
+C'est aussi dans ce domain controller qu'est hébergé l'active directory (AD), une base de données dans lequel sont répertoriées toutes les ressources du réseau, les utilisateurs et les différents accès. Ainsi les utilisateurs peuvent facilement trouver les ressources partagées et les admirateurs peuvent modérer et sécuriser le domaine.
 # Prérequis
 Avant de commencer nous allons devoir faire quelques modifications à notre infrastructure pour que le port 101 serve à gérer le réseau et le 103 serve à la communication de nos futures machines vers notre ESX.
 ## Connectez la VM de votre ESX sur le nouveau port group ‘EsxStudents’
-Ici nous paramétrons notre ESX pour que toutes les communications entre lui et l'ESX qui l'héberge passent par le port group ‘EsxStudents’, qui est un group port en mode trunk.  
+Ici nous paramétrons notre ESX pour que toutes les communications entre lui et l'ESX qui l'héberge passe par le port group ‘EsxStudents’, qui est un group port en mode trunk.  
 
 Sur la machine contenant notre ESX (pas celle qui se trouve dans le cluster) faite :  
 Action -> modifier les paramètres  
@@ -33,12 +33,12 @@ Allez dans "Mise en réseau" -> "Groupes de ports" -> "Managment Network" -> "Ac
 Faites pareil pour modifier le groupe de port "VM network" mais mettez 103 dans "ID du VLAN" et renommez le "ServerStudents"  
 
 ## Modifiez votre vswitch pour autoriser les trois stratégies de sécurité
-Pour se faire, toujours sur l'application web du ESX, dans : "Mise en réseau" -> "Commutateurs virtuels" -> "vSwitch0" -> "Modifier les paramètres" -> "Sécurité", cochez "Accepter" pour les trois stratégies et enregistrer les modifications.  
+Pour ce faire, toujours sur l'application web du ESX, dans : "Mise en réseau" -> "Commutateurs virtuels" -> "vSwitch0" -> "Modifier les paramètres" -> "Sécurité", cochez "Accepter" pour les trois stratégies et enregistrer les modifications.  
 
 # Installation d’un Domain Controller sur Windows Server  
 ## Installation de la VM
 Nous allons maintenant installer un Domain Controller qui nous servira à contrôler notre futur parc de machines. Un Domain Controller étant en réalité un simple serveur nous allons tout d'abord créer une VM avec comme OS Windows Server.  
-Pour se faire, sur l'application web du ESX, aller dans "Machines virtuelles" et cliquer sur "Créer/Enregistrer une VM".  
+Pour ce faire, sur l'application web du ESX, aller dans "Machines virtuelles" et cliquer sur "Créer/Enregistrer une VM".  
 Dans le premier menu laisser tout par défaut.  
 Dans le deuxième menu renseigner :  
 - Nom : DC
@@ -46,7 +46,7 @@ Dans le deuxième menu renseigner :
 - Famille : Windows
 - Version: Microsoft Windows Server 2022 (64bits)  
 
-Dans le troisième Menu sélectionner le Datastore 6.  
+Dans le troisième menu sélectionner le Datastore 6.  
 Dans le quatrième menu aller dans "ISO" et sélectionner le fichier "SERVER_EVAL_x64FRE_en-us.iso" et renseigner ensuite les caractéristiques du matériel virtuel :  
 - CPU: 2  
 - Mémoire : 2Go  
@@ -69,11 +69,11 @@ Continuez ensuite l'installation classique jusqu'à la fin (mdp: ).
 </details>  
 
 ## Configuration du DC  
-Pour que notre Windows server deviennent réellement un DC il va falloir le configurer comme tel. Pour se faire :  
+Pour que notre Windows server deviennent réellement un DC il va falloir le configurer comme tel. Pour ce faire :  
 
 ### Installer VMware Tools
-VMware Tools permet de débloquer de nouvelles fonctionnalités pour un meilleur management et meilleur performance graphique.
-Vous pouvez allez dans vcenter sur la vm désirer et cliquer sur monter VMware Tools. Puis allez sur la vm dans "DVD Drive" se trouve le dvd VMware Tools, il vous suffit alors de double cliquer dessus pour lancer l'installation. Dans la fenêtre "Sélectionner le type d'installation" rester sur Typique et cliquer sur suivant. A la fin de l'installation n'oubliez pas de redémarrer le système comme demandé. 
+VMware Tools permet de débloquer de nouvelles fonctionnalités pour un meilleur management et performance graphique.
+Vous pouvez allez dans vcenter sur la vm désirer et cliquer sur monter VMware Tools. Puis allez sur la vm dans "DVD Drive" se trouve le dvd VMware Tools, il vous suffit alors de double-cliquer dessus pour lancer l'installation. Dans la fenêtre "Sélectionner le type d'installation" rester sur Typique et cliquer sur suivant. À la fin de l'installation n'oubliez pas de redémarrer le système comme demandé. 
 
 <details>
 <summary>Photos : </summary>
@@ -91,7 +91,7 @@ Aller ensuite dans "About" -> "Rename this PC" et renommez le en DC-24.
 ### Configurer le bon fuseau horaire  
 
 Pour se faire faite un clic droit sur le logo Windows en bas à gauche puis aller dans "Parameter".
-Dans "Time & Language" -> "Date & Time" choisissez le fuseau horaire correspondant à Brussels soit UTC+01:00.
+Dans "Time & Langage" -> "Date & Time" choisissez le fuseau horaire correspondant à Brussels soit UTC+01:00.
 
 ### Configurer l'adresse IP  
 
@@ -102,15 +102,15 @@ Maintenant on va configurer le server pour qu'ils remplissent les différents r�
 Pour se faire ouvrer l'application "Server Manager" en appuyant sur la touche windows -> écrire "Server Manager" -> enter.  
 Maintenant aller sur "Manage" -> "Add Roles and Features".  
 Dans la fenêtre "Installation Type" sélectionner "role-based".  
-Dans la fenêtre "Server Rôles" cochez la case "Active Directory Domain Service", "DHCP Server" et "DNS Server". Lorsque vous cocherez une case une fenêtre apparaitra cochez alors la case "Include management tools" et appuyer sur "Adds features".  
-Toujours sur la même page dérouler le menu "File and storage Services" -> "File an iSCSI Services" -> cocher "DFS Namespaces" et "DFS Repliation".  
-Ensuite faites Next jusqu'à voire le bouton "Install" et terminé l'installations des différents modules sélectionnés. 
+Dans la fenêtre "Server Rôles" cochez la case "Active Directory Domain Service", "DHCP Server" et "DNS Server". Lorsque vous cocherez une case une fenêtre apparaîtra cochez alors la case "Include management tools" et appuyer sur "Adds features".  
+Toujours sur la même page déroulée le menu "File and storage Services" -> "File an iSCSI Services" -> cocher "DFS Namespaces" et "DFS Repliation".  
+Ensuite faite Next jusqu'à voir le bouton "Install" et terminé l'installation des différents modules sélectionnés. 
 
 ### Promotion du server en Domain Controller
 
 Toujours sur l'application "Server Manager" cliquer sur le drapeau jaune en haut à droite et sélectionner "Promote server to domain controller".  
 Cliquer ensuite sur "add a new forest" et entrer le nom de domaine (ici L2-4.lab).  
-Faite Next et sélectionner "DNS", "GC" et mettez un mot de passe.
+Faite Next et sélectionné "DNS", "GC" et mettez un mot de passe.
 
 <details> 
 <summary> Qu'est-ce qu'un GC? </summary>  
@@ -134,7 +134,7 @@ Pour accéder à la console ADUC aller dans l'application "Server Manager" aller
 
 ## Création de nouvelles OU
 
-Dans la console ADUC faites un clic droit sur votre domaine précédemment créer et sélectionner "New" -> "Organisational Unit". Nommer le "utilisateurs" puis recommencer l'opération deux fois en nommant l'OU "groupes" puis en la nommant "ordinateurs".
+Dans la console ADUC faites un clic droit sur votre domaine précédemment créé et sélectionné "New" -> "Organisational Unit". Nommer le "utilisateurs" puis recommencer l'opération deux fois en nommant l'OU "groupes" puis en la nommant "ordinateurs".
 <details>
 <summary>Photos : </summary>
 
@@ -164,7 +164,7 @@ Entrer maintenant les données de votre utilisateur puis faites "Next" et donner
 
 ## Création d'un nouveau groupe  
 Dans la console ADUC faites un clic droit sur l'OU "groupes" -> "New" -> "Group". 
-Entrer le nom du groupe et laisser le reste des options par défault.
+Entrer le nom du groupe et laisser le reste des options par défaut.
 <details>
 <summary>Photos : </summary>
 
@@ -175,11 +175,13 @@ Entrer le nom du groupe et laisser le reste des options par défault.
 
 ## Ajout d'un utilisateur dans un groupes
 Dans la console ADUC aller dans l'OU "utilisateurs" puis faites un clic droit sur votre utilisateur -> "Add to a group...".  
-Sélectionner maintenant le groupe auquel vous voulez assignez votre user en vous aidant de l'outil de recherche.  
+Sélectionner maintenant le groupe auquel vous voulez assigner votre user en vous aidant de l'outil de recherche.  
 
 <details>
 <summary>Photos : </summary>
 
+![image](https://user-images.githubusercontent.com/92374387/207323512-880d278b-1128-46d6-baee-fc0581931d69.png)
+![image](https://user-images.githubusercontent.com/92374387/207323498-fe70666a-43dd-460e-81a6-66131de38942.png)
 ![image](https://user-images.githubusercontent.com/62069633/207138241-49a3430f-3b97-46d6-8e7a-e0308f727cd3.png)
 
 </details> 
@@ -202,7 +204,7 @@ Ensuite connectez-vous avec le compte précédemment créer. L'ordinateur vous d
 
 </details> 
 
-# Modifier la politique de mots de passes  
+# Modifier la politique de mots de passe  
 Commencer par aller sur votre DC puis faites "windows" -> tapper "gpmc.msc" -> enter.  
 Aller ensuite dans "Forest: _votre domaine_" -> "Domains" -> "_Votre domaine_" -> clic droit sur "Default Domain Policy" -> "Edit" -> "Security Setting" -> "Account Policies" -> "Password Policiy" -> Changer la Policy comme vous le désirer.  
 
@@ -222,7 +224,7 @@ Aller ensuite dans "Forest: _votre domaine_" -> "Domains" -> "_Votre domaine_" -
 Pour active le RDP [^2] sur l'AD aller dans l'application "Server Manager" -> "Local Server".
 Cliquer sur le "Disabled" à côté de "Remote Desktop".  
 Aller dans "Remote" et cocher "Allow remote connexions to this computer"
-Puis ajouter les utilisateur qui peuvent ce connecter a distantce par defaut seul l'administrateur peut ce connecter.
+Puis ajouter les utilisateurs qui peuvent se connecter à distance par défaut seul l'administrateur peut se connecter.
 
 <details>
 <summary>Photos : </summary>
@@ -233,8 +235,8 @@ Puis ajouter les utilisateur qui peuvent ce connecter a distantce par defaut seu
 </details>
 
 ## Sur l'ordinateur d'un utilisateur
-Taper RDP pour ouvrir l'onglet de connexion a distance entrée l'ip de la machine et le nom de l'utilisateur pour ce connecter.
-(dans notre cas il faut une machine est le VPN configurer et lancé)
+Taper RDP pour ouvrir l'onglet de connexion à distance entrée l'ip de la machine et le nom de l'utilisateur pour se connecter.
+(dans notre cas il faut une machine où le VPN est configuré et lancer)
 
 <details>
 <summary>Photos : </summary>
