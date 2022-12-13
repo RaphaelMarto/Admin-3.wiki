@@ -46,12 +46,12 @@ Dans le deuxième menu renseigner :
 - Famille : Windows
 - Version: Microsoft Windows Server 2022 (64bits)  
 
-Dans le troisième Menu sélectionner le Datastore 3.  
+Dans le troisième Menu sélectionner le Datastore 6.  
 Dans le quatrième menu aller dans "ISO" et sélectionner le fichier "SERVER_EVAL_x64FRE_en-us.iso" et renseigner ensuite les caractéristiques du matériel virtuel :  
 - CPU: 2  
 - Mémoire : 2Go  
 - Disque dur 1: 60Go  
-- Adapteur réseau 1: VM Network (ne pas oublier de cocher la case "Connecter")  
+- Adapteur réseau 1: ServersStudents (ne pas oublier de cocher la case "Connecter")  
 Dans le cinquième menu accepter valider.
 
 Lancer ensuite la machine. Paramétrez comme vous voulez la machine (langue, clavier, ...) mais lorsque vous arrivez sur la fenêtre "Microsoft Server Operating System Setup", choisissez bien "Windows Server 2022 Standard Evaluation **(Desktop Experience)**" qui est la version avec l'interface graphique.  
