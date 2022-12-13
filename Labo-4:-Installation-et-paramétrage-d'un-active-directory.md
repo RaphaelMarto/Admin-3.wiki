@@ -184,7 +184,7 @@ Sélectionner maintenant le groupe auquel vous voulez assignez votre user en vou
 
 </details> 
 
-## Ajouter un poste client dans le sous-réseau de l'AD
+## Ajouter un poste client dans le sous-réseau de l'AD[^1]
 Créer une nouvelle VM avec VMWare tools comme vu plus haut dans "Installation de la VM".
 Ensuite pour la connecter au domaine faite "windows" -> taper "Advanced system settings" -> "Change..." -> cocher ensuite la case "domain" et rentrer le nom de votre domaine.  
 
@@ -219,7 +219,7 @@ Aller ensuite dans "Forest: _votre domaine_" -> "Domains" -> "_Votre domaine_" -
 
 # Connexion par VPN  
 ## Sur l'AD
-Pour active le RDP [^1] sur l'AD aller dans l'application "Server Manager" -> "Local Server".
+Pour active le RDP [^2] sur l'AD aller dans l'application "Server Manager" -> "Local Server".
 Cliquer sur le "Disabled" à côté de "Remote Desktop".  
 Aller dans "Remote" et cocher "Allow remote connexions to this computer"
 Puis ajouter les utilisateur qui peuvent ce connecter a distantce par defaut seul l'administrateur peut ce connecter.
@@ -232,8 +232,8 @@ Puis ajouter les utilisateur qui peuvent ce connecter a distantce par defaut seu
 ![image](https://user-images.githubusercontent.com/92374387/207320632-43ca2552-99ea-4c1b-8d3b-7918685cdd9d.png)
 </details>
 
-## Sur l'ordinateur d'un utilisateur [^2] 
-Pour active le RDP [^1] sur l'ordinateur d'un utilisateur faite windows -> taper "Paramètres" -> "Système" -> "Bureau à distance".  
+## Sur l'ordinateur d'un utilisateur
+Pour active le RDP [^2] sur l'ordinateur d'un utilisateur faite windows -> taper "Paramètres" -> "Système" -> "Bureau à distance".
 Taper RDP pour ouvrir l'onglet de connexion a distance entrée l'ip de la machine et le nom de l'utilisateur pour ce connecter.
 (dans notre cas il faut une machine est le VPN configurer et lancé)
 
@@ -248,6 +248,6 @@ Taper RDP pour ouvrir l'onglet de connexion a distance entrée l'ip de la machin
 </details> 
 
 
-[^1]: Remote Desktop Protocol (RDP) est un protocole qui permet à un utilisateur de se connecter sur un serveur exécutant Microsoft Terminal Services. -Wikipédia
+[^1]: Ceci est réaliser avec l'os Server car pas d'OS de Windows "normal" à disposition.
 
-[^2]: Documentation réalisé sur base de [ce site](https://learn.microsoft.com/fr-fr/windows-server/remote/remote-desktop-services/clients/remote-desktop-allow-access) mais sans implémentation car nous n'avion pas d'OS de Windows "normal" à disposition.
+[^2]:  Remote Desktop Protocol (RDP) est un protocole qui permet à un utilisateur de se connecter sur un serveur exécutant Microsoft Terminal Services. -Wikipédia
