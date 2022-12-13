@@ -21,6 +21,7 @@ Ensuite dans "Adaptateur réseau 1" sélectionner "Parcourir" Et choisissez "Esx
 <summary>Photos : </summary>
 
 ![image](https://user-images.githubusercontent.com/62069633/204519873-b4d6a24e-c0c8-484c-98fc-234c489faa05.png)
+
 ![image](https://user-images.githubusercontent.com/62069633/204519942-885bc07d-9a2a-4b3d-981d-ebd8f41b73f7.png)
 
 </details>  
@@ -60,10 +61,15 @@ Continuez ensuite l'installation classique jusqu'à la fin (mdp: ).
 <summary>Photos : </summary>
 
 ![image](https://user-images.githubusercontent.com/62069633/207154901-27d9caa5-1a89-4824-a2ac-3cb8bd320f84.png)
+
 ![image](https://user-images.githubusercontent.com/62069633/207154907-2c1122f8-06e1-4bc1-b891-15afc0d92024.png)
+
 ![image](https://user-images.githubusercontent.com/62069633/207154939-c510273c-37de-4ce4-a5be-a7fba8612ca6.png)
+
 ![image](https://user-images.githubusercontent.com/62069633/207154950-80fd31ef-855d-4fed-b7c2-ae44619d9f4d.png)
+
 ![image](https://user-images.githubusercontent.com/62069633/207154966-e32965ce-059f-4499-aad3-08acc6afe9e5.png)
+
 ![image](https://user-images.githubusercontent.com/62069633/207154985-1ef052a8-9944-4055-a8c1-83d60bfc51fe.png)
 
 </details>  
@@ -79,8 +85,11 @@ Vous pouvez allez dans vcenter sur la vm désirer et cliquer sur monter VMware T
 <summary>Photos : </summary>
 
 ![image](https://user-images.githubusercontent.com/62069633/207155098-05ebe99b-26a2-4602-89ce-f364ce680a79.png)
+
 ![image](https://user-images.githubusercontent.com/62069633/207154726-fe4c080a-d744-453b-b300-ba05e1d502e1.png)
+
 ![image](https://user-images.githubusercontent.com/62069633/207154871-f3595098-f7c9-4436-bbfc-c9e6bac8f7e4.png)
+
 ![image](https://user-images.githubusercontent.com/62069633/207154883-a0c6254b-84e8-4ecd-a698-2d05cc64c8d1.png)
 </details>  
 ### Changer le nom du serveur  
@@ -105,6 +114,17 @@ Dans la fenêtre "Installation Type" sélectionner "role-based".
 Dans la fenêtre "Server Rôles" cochez la case "Active Directory Domain Service", "DHCP Server" et "DNS Server". Lorsque vous cocherez une case une fenêtre apparaîtra cochez alors la case "Include management tools" et appuyer sur "Adds features".  
 Toujours sur la même page déroulée le menu "File and storage Services" -> "File an iSCSI Services" -> cocher "DFS Namespaces" et "DFS Repliation".  
 Ensuite faite Next jusqu'à voir le bouton "Install" et terminé l'installation des différents modules sélectionnés. 
+
+<details>
+<summary>Photos : </summary>
+
+![Capture d’écran 2022-12-13 145548](https://user-images.githubusercontent.com/92374387/207351581-c9bfa96b-5d62-4700-924d-a4847786443d.png)
+
+![Capture d’écran 2022-12-13 145729](https://user-images.githubusercontent.com/92374387/207351480-0b3fd5a6-cfe1-45ec-b35f-b0c7e8f121fa.png)
+
+![Capture d’écran 2022-12-13 145804](https://user-images.githubusercontent.com/92374387/207351366-cd3b56c8-76ac-4848-874e-60a7ca1ddb38.png)
+
+</details>  
 
 ### Promotion du server en Domain Controller
 
@@ -139,6 +159,7 @@ Dans la console ADUC faites un clic droit sur votre domaine précédemment cré�
 <summary>Photos : </summary>
 
 ![image](https://user-images.githubusercontent.com/62069633/207136569-e43783d3-c0af-46cd-924e-8ef41d80201b.png)
+
 ![image](https://user-images.githubusercontent.com/62069633/207136591-46e25415-814b-459a-be1d-e2a285f7765a.png)
 
 </details>  
@@ -157,7 +178,9 @@ Entrer maintenant les données de votre utilisateur puis faites "Next" et donner
 <summary>Photos : </summary>
 
 ![image](https://user-images.githubusercontent.com/62069633/207136975-09d25589-8a18-4da4-9ec0-1f2cef578d56.png)
+
 ![image](https://user-images.githubusercontent.com/62069633/207136983-77c9dec1-1021-4a3f-abc9-4345ce953cbb.png)
+
 ![image](https://user-images.githubusercontent.com/62069633/207136991-eb41c4c3-eee9-4ae4-b384-1886c7e94b0f.png)
 
 </details>  
@@ -169,6 +192,7 @@ Entrer le nom du groupe et laisser le reste des options par défaut.
 <summary>Photos : </summary>
 
 ![image](https://user-images.githubusercontent.com/62069633/207137439-db630869-d377-4a24-92d6-f2d2ae5e6129.png)
+
 ![image](https://user-images.githubusercontent.com/62069633/207137453-5ce4794a-c0a2-4bb0-a4a2-c8abeb09b35e.png)
 
 </details> 
@@ -181,7 +205,9 @@ Sélectionner maintenant le groupe auquel vous voulez assigner votre user en vou
 <summary>Photos : </summary>
 
 ![image](https://user-images.githubusercontent.com/92374387/207323512-880d278b-1128-46d6-baee-fc0581931d69.png)
+
 ![image](https://user-images.githubusercontent.com/92374387/207323498-fe70666a-43dd-460e-81a6-66131de38942.png)
+
 ![image](https://user-images.githubusercontent.com/62069633/207138241-49a3430f-3b97-46d6-8e7a-e0308f727cd3.png)
 
 </details> 
@@ -196,9 +222,13 @@ Ensuite connectez-vous avec le compte précédemment créer. L'ordinateur vous d
 <summary>Photos : </summary>
 
 ![image](https://user-images.githubusercontent.com/62069633/207157210-423ea3f7-2043-49dd-b3d4-0426b8eec776.png)
+
 ![image](https://user-images.githubusercontent.com/62069633/207157106-ac2f4936-035e-4f77-8e96-6179abdb5d7b.png)
+
 ![image](https://user-images.githubusercontent.com/62069633/207157118-eddaf210-0401-4aa3-bb2f-ac164f6fd2ff.png)
+
 ![image](https://user-images.githubusercontent.com/62069633/207157131-c660fd1e-edf1-4e88-b08b-2b357d156c22.png)
+
 ![image](https://user-images.githubusercontent.com/62069633/207157145-f76953bd-fcc4-4f70-a44b-8b9809f09bb7.png)
 
 
@@ -212,8 +242,11 @@ Aller ensuite dans "Forest: _votre domaine_" -> "Domains" -> "_Votre domaine_" -
 <summary>Photos : </summary>
 
 ![image](https://user-images.githubusercontent.com/92374387/207319469-8efa721c-426a-4d42-82e2-2fc7b99e76b1.png)
+
 ![image](https://user-images.githubusercontent.com/92374387/207319523-e3ec8d03-eaa4-4b0a-915c-b9509e652e33.png)
+
 ![image](https://user-images.githubusercontent.com/92374387/207319903-40076744-8dda-4134-9097-1e03313cf925.png)
+
 ![image](https://user-images.githubusercontent.com/92374387/207319936-46b1e70a-0ef4-436f-9d82-46084adf4eba.png)
 
 
@@ -230,7 +263,9 @@ Puis ajouter les utilisateurs qui peuvent se connecter à distance par défaut s
 <summary>Photos : </summary>
 
 ![image](https://user-images.githubusercontent.com/92374387/207320566-c44ce8eb-ac08-4d13-83d5-24261b51b280.png)
+
 ![image](https://user-images.githubusercontent.com/92374387/207320596-535b5be6-908d-45d8-9c6f-e74f18a00c3f.png)
+
 ![image](https://user-images.githubusercontent.com/92374387/207320632-43ca2552-99ea-4c1b-8d3b-7918685cdd9d.png)
 </details>
 
@@ -242,8 +277,11 @@ Taper RDP pour ouvrir l'onglet de connexion à distance entrée l'ip de la machi
 <summary>Photos : </summary>
 
 ![image](https://user-images.githubusercontent.com/92374387/207320665-79e9a4a5-364d-4289-91b4-c31677987d46.png)
+
 ![image](https://user-images.githubusercontent.com/92374387/207320679-247b665f-ee23-4288-89c3-b878e27d595c.png)
+
 ![image](https://user-images.githubusercontent.com/92374387/207320691-949bb5c6-fd32-4ba2-b05f-14eb0b7ab011.png)
+
 ![image](https://user-images.githubusercontent.com/92374387/207320716-892afe7b-3a10-4b2c-bf7a-5ada0e52ff70.png)
 
 </details> 
