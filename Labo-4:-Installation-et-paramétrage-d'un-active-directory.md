@@ -213,7 +213,7 @@ Sélectionner maintenant le groupe auquel vous voulez assigner votre user en vou
 </details> 
 
 ## Ajouter un poste client dans le sous-réseau de l'AD[^1]
-Créer une nouvelle VM avec VMWare tools comme vu plus haut dans "Installation de la VM".
+Créer une nouvelle VM avec VMWare tools comme vu plus haut dans ["Installation de la VM"](https://github.com/RaphaelMarto/Admin-3/wiki/Labo-4%3A-Installation-et-param%C3%A9trage-d%27un-active-directory/_edit#installation-de-la-vm).
 Ensuite pour la connecter au domaine faite "windows" -> taper "Advanced system settings" -> "Computer Name" -> "Change" -> cocher ensuite la case "domain" et rentrer le nom de votre domaine.  
 
 Ensuite connectez-vous avec le compte précédemment créer. L'ordinateur vous demandera ensuite un redémarrage que vous devrez effectuer.
