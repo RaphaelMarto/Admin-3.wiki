@@ -233,7 +233,6 @@ Puis ajouter les utilisateur qui peuvent ce connecter a distantce par defaut seu
 </details>
 
 ## Sur l'ordinateur d'un utilisateur
-Pour active le RDP [^2] sur l'ordinateur d'un utilisateur faite windows -> taper "Paramètres" -> "Système" -> "Bureau à distance".
 Taper RDP pour ouvrir l'onglet de connexion a distance entrée l'ip de la machine et le nom de l'utilisateur pour ce connecter.
 (dans notre cas il faut une machine est le VPN configurer et lancé)
 
