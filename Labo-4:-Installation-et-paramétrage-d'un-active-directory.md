@@ -59,9 +59,6 @@ Continuez ensuite l'installation classique jusqu'à la fin (mdp: ).
 <details>
 <summary>Photos : </summary>
 
-![image](https://user-images.githubusercontent.com/62069633/207154726-fe4c080a-d744-453b-b300-ba05e1d502e1.png)
-![image](https://user-images.githubusercontent.com/62069633/207154871-f3595098-f7c9-4436-bbfc-c9e6bac8f7e4.png)
-![image](https://user-images.githubusercontent.com/62069633/207154883-a0c6254b-84e8-4ecd-a698-2d05cc64c8d1.png)
 ![image](https://user-images.githubusercontent.com/62069633/207154901-27d9caa5-1a89-4824-a2ac-3cb8bd320f84.png)
 ![image](https://user-images.githubusercontent.com/62069633/207154907-2c1122f8-06e1-4bc1-b891-15afc0d92024.png)
 ![image](https://user-images.githubusercontent.com/62069633/207154939-c510273c-37de-4ce4-a5be-a7fba8612ca6.png)
@@ -75,14 +72,16 @@ Continuez ensuite l'installation classique jusqu'à la fin (mdp: ).
 Pour que notre Windows server deviennent réellement un DC il va falloir le configurer comme tel. Pour se faire :  
 
 ### Installer VMware Tools
-VMware Tools permet de débloquer de nouvelles fonctionnalités pour un meilleur management.
-Pour installer VMware Tools le plus simple est de revenir sur notre hyperviseur, cliquer sur notre machine puis "Action" -> "SE invité" -> "Installer VMware Tools".
-Retourner ensuite à l'intérieur de la VM et aller dans l'explorateur de fichier. Dans "DVD Drive" se trouve le programme VMware Tools, il vous suffit alors de double cliquer dessus pour lancer l'installation. Dans la fenêtre "Sélectionner le type d'installation" rester sur Typique et cliquer sur suivant. A la fin de l'installation n'oubliez pas de redémarrer le système comme demandé. 
+VMware Tools permet de débloquer de nouvelles fonctionnalités pour un meilleur management et meilleur performance graphique.
+Vous pouvez allez dans vcenter sur la vm désirer et cliquer sur monter VMware Tools. Puis allez sur la vm dans "DVD Drive" se trouve le dvd VMware Tools, il vous suffit alors de double cliquer dessus pour lancer l'installation. Dans la fenêtre "Sélectionner le type d'installation" rester sur Typique et cliquer sur suivant. A la fin de l'installation n'oubliez pas de redémarrer le système comme demandé. 
 
 <details>
 <summary>Photos : </summary>
 
 ![image](https://user-images.githubusercontent.com/62069633/207155098-05ebe99b-26a2-4602-89ce-f364ce680a79.png)
+![image](https://user-images.githubusercontent.com/62069633/207154726-fe4c080a-d744-453b-b300-ba05e1d502e1.png)
+![image](https://user-images.githubusercontent.com/62069633/207154871-f3595098-f7c9-4436-bbfc-c9e6bac8f7e4.png)
+![image](https://user-images.githubusercontent.com/62069633/207154883-a0c6254b-84e8-4ecd-a698-2d05cc64c8d1.png)
 </details>  
 ### Changer le nom du serveur  
 
@@ -100,7 +99,7 @@ Faite un clic droit sur l'icône de connexion Ethernet en bas à droite ![image]
 
 ### Configurer des rôles du AD  
 Maintenant on va configurer le server pour qu'ils remplissent les différents rôles qu'on lui demande.  
-Pour se faire ouvrer l'application "Server Manager" en appuyant sur la touche windows -> écrier "Server Manager" -> enter.  
+Pour se faire ouvrer l'application "Server Manager" en appuyant sur la touche windows -> écrire "Server Manager" -> enter.  
 Maintenant aller sur "Manage" -> "Add Roles and Features".  
 Dans la fenêtre "Installation Type" sélectionner "role-based".  
 Dans la fenêtre "Server Rôles" cochez la case "Active Directory Domain Service", "DHCP Server" et "DNS Server". Lorsque vous cocherez une case une fenêtre apparaitra cochez alors la case "Include management tools" et appuyer sur "Adds features".  
@@ -111,7 +110,7 @@ Ensuite faites Next jusqu'à voire le bouton "Install" et terminé l'installatio
 
 Toujours sur l'application "Server Manager" cliquer sur le drapeau jaune en haut à droite et sélectionner "Promote server to domain controller".  
 Cliquer ensuite sur "add a new forest" et entrer le nom de domaine (ici L2-4.lab).  
-Faite Next et sélectionner "DNS", "GC" et mettez un mot de passe (Admin123%).
+Faite Next et sélectionner "DNS", "GC" et mettez un mot de passe.
 
 <details> 
 <summary> Qu'est-ce qu'un GC? </summary>  
@@ -205,17 +204,49 @@ Ensuite connectez-vous avec le compte précédemment créer. L'ordinateur vous d
 
 # Modifier la politique de mots de passes  
 Commencer par aller sur votre DC puis faites "windows" -> tapper "gpmc.msc" -> enter.  
-Aller ensuite dans "Forest: _votre domaine_" -> "Domains" -> "_Votre domaine_" -> clic droit sur "Default Domain Policy" -> "Edit...".  
+Aller ensuite dans "Forest: _votre domaine_" -> "Domains" -> "_Votre domaine_" -> clic droit sur "Default Domain Policy" -> "Edit" -> "Security Setting" -> "Account Policies" -> "Password Policiy" -> Changer la Policy comme vous le désirer.  
+
+<details>
+<summary>Photos : </summary>
+
+![image](https://user-images.githubusercontent.com/92374387/207319469-8efa721c-426a-4d42-82e2-2fc7b99e76b1.png)
+![image](https://user-images.githubusercontent.com/92374387/207319523-e3ec8d03-eaa4-4b0a-915c-b9509e652e33.png)
+![image](https://user-images.githubusercontent.com/92374387/207319903-40076744-8dda-4134-9097-1e03313cf925.png)
+![image](https://user-images.githubusercontent.com/92374387/207319936-46b1e70a-0ef4-436f-9d82-46084adf4eba.png)
+
+
+</details> 
 
 # Connexion par VPN  
 ## Sur l'AD
 Pour active le RDP [^1] sur l'AD aller dans l'application "Server Manager" -> "Local Server".
 Cliquer sur le "Disabled" à côté de "Remote Desktop".  
 Aller dans "Remote" et cocher "Allow remote connexions to this computer"
+Puis ajouter les utilisateur qui peuvent ce connecter a distantce par defaut seul l'administrateur peut ce connecter.
+
+<details>
+<summary>Photos : </summary>
+
+![image](https://user-images.githubusercontent.com/92374387/207320566-c44ce8eb-ac08-4d13-83d5-24261b51b280.png)
+![image](https://user-images.githubusercontent.com/92374387/207320596-535b5be6-908d-45d8-9c6f-e74f18a00c3f.png)
+![image](https://user-images.githubusercontent.com/92374387/207320632-43ca2552-99ea-4c1b-8d3b-7918685cdd9d.png)
+</details>
 
 ## Sur l'ordinateur d'un utilisateur [^2] 
 Pour active le RDP [^1] sur l'ordinateur d'un utilisateur faite windows -> taper "Paramètres" -> "Système" -> "Bureau à distance".  
-Activer ensuite le Bureau à distance et cliquer sur "Sélectionner des utilisateurs qui peuvent accéder à distance à ce PC" et choisissez quels utilisateurs y auront accès.
+Taper RDP pour ouvrir l'onglet de connexion a distance entrée l'ip de la machine et le nom de l'utilisateur pour ce connecter.
+(dans notre cas il faut une machine est le VPN configurer et lancé)
+
+<details>
+<summary>Photos : </summary>
+
+![image](https://user-images.githubusercontent.com/92374387/207320665-79e9a4a5-364d-4289-91b4-c31677987d46.png)
+![image](https://user-images.githubusercontent.com/92374387/207320679-247b665f-ee23-4288-89c3-b878e27d595c.png)
+![image](https://user-images.githubusercontent.com/92374387/207320691-949bb5c6-fd32-4ba2-b05f-14eb0b7ab011.png)
+![image](https://user-images.githubusercontent.com/92374387/207320716-892afe7b-3a10-4b2c-bf7a-5ada0e52ff70.png)
+
+</details> 
+
 
 [^1]: Remote Desktop Protocol (RDP) est un protocole qui permet à un utilisateur de se connecter sur un serveur exécutant Microsoft Terminal Services. -Wikipédia
 
