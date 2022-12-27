@@ -3,6 +3,7 @@ Les scripts PowerShell suivant permettent de gérer les comptes utilisateurs dan
 Pour savoir comment installer un AD rendez-vous [ici](https://github.com/RaphaelMarto/Admin-3/wiki/Labo-4:-Installation-et-param%C3%A9trage-d'un-active-directory).  
 Chaque script utilise un csv dédier qui doivent se trouver au même endroit que le script.
 
+# Les scripts
 ## Créer des comptes utilisateurs à partir d'un fichier CSV
 Ce script permet de créer de nouveaux comptes utilisateurs dans Active Directory à partir d'un fichier CSV nommé "add.csv". Le fichier CSV doit avoir la structure suivante, avec une colonne pour le nom, le prénom et le nom de compte de chaque utilisateur, ainsi que pour le mot de passe :
 
@@ -131,3 +132,4 @@ foreach ($user in $users) {
     }
 }
 ```
+#Automatisé l'exécution des scripts
