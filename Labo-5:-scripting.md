@@ -134,12 +134,29 @@ foreach ($user in $users) {
 ```
 # Automatisé l'exécution des scripts
 
+Pour automatiser l'exécution d'un de ces scripts toutes les heures il faut utiliser la fonction de planification de tâches de Windows. 
+Faites windows et tapez "Task Scheduler".  
+Dans l'application allez dans "action" -> "Create Task...".  
 ![image](https://user-images.githubusercontent.com/62069633/209705516-cfc61f49-c2f4-4ffc-8517-c95cb43e7b20.png)
+
+Dans le menu "General" donnez un nom à la tâche et cochez la case "run whether user is logged on or not".  
+Dans le menu "Triggers" cliquez sur "New..." et cochez la case "Repeate task every" choisissez ensuite "1 hour" et "indefinitely" pour plus de sécurité vous pouvez aussi cochez la case "stop task if...".   
+Dans le menu "Actions" cliquez sur "New..." et sélectionnezr le chemin où se trouve le script et le csv.  
+Cliquez sur "OK" pour finaliser la création de la case.  
+
+
+<details>
+<summary>Photos : </summary>
+
 ![image](https://user-images.githubusercontent.com/62069633/209705617-cb952a03-a684-4e07-9ce8-cc0680c84654.png)
 ![image](https://user-images.githubusercontent.com/62069633/209705688-03a9bd3e-babe-4c65-a14e-958c80a1c90f.png)
 ![image](https://user-images.githubusercontent.com/62069633/209705913-b69aab67-c884-47ec-9d3f-0bfb2bb6adb6.png)
 ![image](https://user-images.githubusercontent.com/62069633/209706035-d0bf1d68-21c6-4306-bdf2-7d4010f7b14c.png)
 ![image](https://user-images.githubusercontent.com/62069633/209706169-f0ae1fbb-6040-4320-a728-5c312a20a22e.png)
+
+</details> 
+
+Vous pouvez voir si votre tâche à bien été ajouter en regardant l'onglet "Active Tasks"
 ![image](https://user-images.githubusercontent.com/62069633/209706704-e45583a7-7257-4e62-bf1d-fb4b6b92f0e5.png)
 
 
