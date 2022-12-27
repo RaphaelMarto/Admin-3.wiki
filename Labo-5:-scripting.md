@@ -132,4 +132,17 @@ foreach ($user in $users) {
     }
 }
 ```
-#Automatisé l'exécution des scripts
+# Automatisé l'exécution des scripts
+
+![image](https://user-images.githubusercontent.com/62069633/209705516-cfc61f49-c2f4-4ffc-8517-c95cb43e7b20.png)
+![image](https://user-images.githubusercontent.com/62069633/209705617-cb952a03-a684-4e07-9ce8-cc0680c84654.png)
+![image](https://user-images.githubusercontent.com/62069633/209705688-03a9bd3e-babe-4c65-a14e-958c80a1c90f.png)
+![image](https://user-images.githubusercontent.com/62069633/209705913-b69aab67-c884-47ec-9d3f-0bfb2bb6adb6.png)
+![image](https://user-images.githubusercontent.com/62069633/209706035-d0bf1d68-21c6-4306-bdf2-7d4010f7b14c.png)
+![image](https://user-images.githubusercontent.com/62069633/209706169-f0ae1fbb-6040-4320-a728-5c312a20a22e.png)
+
+
+
+
+
+
