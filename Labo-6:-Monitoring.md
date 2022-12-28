@@ -6,29 +6,29 @@ LibreNMS est une application de surveillance de réseau open source qui vous per
 Dans cette documentation, nous vous guiderons pas à pas dans le processus d'installation de LibreNMS avec Docker et la configuration d'une alarme qui se déclenchera lorsque la mémoire vive d'un dispositif spécifique dépasse un seuil défini.
 
 # Prérequis
-Avoir un server linux à disposition sur le réseau à surveiller.
+Avoir un serveur Linux à disposition sur le réseau a surveillé.
 
 ## Installation de SNMP
 
-Tout d’abord récupérer le packet SNMP en entrant la command suivant (valable pour Ubuntu/Debian).
+Tout d’abord récupérer le paquet SNMP en entrant la commande suivante (valable pour Ubuntu/Debian).
 
 `apt install snmpd`
 
-Une fois installer il faut allez dans le fichier snmpd.conf.
+Une fois installer il faut aller dans le fichier snmpd.conf.
 
 `sudo nano /etc/snmp/snmpd.conf`
 
-Dans le fichier vous pouvez changer les information de contact et d’emplacement.
+Dans le fichier vous pouvez changer les informations de contact et d’emplacement.
 
-Puis changer agentsaddress pour écouter sur le localhost ainsi qu’un inteface IP.
+Puis changer agentsaddress pour écouter sur le localhost ainsi qu’une interface IP.
 
 `agentAddress udp:127.0.0.1:161,udp:10.128.3.142:161`
 
-Enfin modifier la community avec les information nécessaire.
+Enfin modifier la community avec les informations nécessaires.
 
 `rocommunity NomCommunity IP/Hostname OID/View`
 
-Une fois les modification terminer sauvegarder et relancer le service snmpd.
+Une fois les modifications terminé sauvegarder et relancer le service snmpd.
 
 `sudo systemctl restart snmpd.service`
 
@@ -37,7 +37,7 @@ Une fois les modification terminer sauvegarder et relancer le service snmpd.
 
 Docker est un logiciel de virtualisation léger qui permet de créer et de déployer des applications dans des conteneurs isolés, qui regroupent tous les fichiers nécessaires à l'exécution d'une application et qui sont isolés des autres processus et ressources du système. En utilisant Docker, vous pouvez découpler les applications des infrastructures sur lesquelles elles s'exécutent, ce qui rend le déploiement et la gestion des applications plus facile et plus rapide. Docker est largement utilisé dans les entreprises et les projets open source pour déployer et gérer des applications de manière rapide et flexible.  
 ### Installation
-Sur votre server linux installer tout d'abord les différentes dépendances nécessaire:  
+Sur votre serveur Linux installer tout d'abord les différentes dépendances nécessaires:  
 `sudo apt install apt-transport-https ca-certificates curl software-properties-common`  
 Maintenant ajouter la clé GPG:  
 `curl -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo apt-key add -`  
@@ -72,19 +72,19 @@ Tout d'abord récupérer le zip contenant le docker de libreNMS:
 Maintenant installer unzip qui vous permettra et dézipper le zip:  
 `apt-get install unzip`  
 `unzip master.zip`  
-Rendez-vous dans où se trouve le docker-compose:  
+Rendez-vous dans le dossier où se trouve le docker-compose:  
 `cd docker-master/examples/compose`  
 Enfin lancer le docker-compose:  
 `docker-compose up -d`
 
 ## configuration d'une alarme dans libreNMS  
 ### Accéder à libreNMS
-Pour accéder à l'application ouvrer votre navigateur et tapper l'IP de votre serveur ubuntu avec le port 8000 (par ex: 10.128.3.142:8000).  
-Si c'est la première fois que vous vous connectez vous devrez créer un compte sinon connecter vous.
+Pour accéder à l'application ouvrer votre navigateur et tapper l'IP de votre serveur Ubuntu avec le port 8000 (par ex: 10.128.3.142:8000).  
+Si c'est la première fois que vous vous connectez vous devrez créer un compte sinon connectez-vous.
 ### Ajouter un appareil à surveiller
 Maintenant il faut ajouter l'appareil que vous souhaiter surveillé, pour se faire aller dans "Devices" -> "Add Device".
 Ajouter ensuite simplement l'IP de l'appareil que vous souhaiter monitorer dans "Hostname or IP" et cliquer sur "Add device".  
-Un message devrait ensuite apparaitre pour vous confirmer que tout c'est bien passé.
+Un message devrait ensuite apparaitre pour vous confirmer que tout s'est bien passé.
 
 <details>
 <summary>Photos :</summary>
@@ -97,8 +97,8 @@ Un message devrait ensuite apparaitre pour vous confirmer que tout c'est bien pa
 ### Ajouter une alerte
 
 Pour ajouter une alerte aller dans le menu "Alerts" -> "Alerts Rules" et cliquer ensuite sur "Create new alert rule".  
-Donner ensuite un nom à votre alert dans "Rule name" choisissez les règles pour le déclanchement de l'alert, par exemple: "mempools.mempool_perc" "greater or equal" "60" pour: Lorsque le pourcentage d'utilisation de la mémoire est plus gran ou égale à 60.  
-Choisissez ensuit le "Delay" qui indique combien de temps la règle doit être vrai avant que l'alerte ne soit envoyé.  
+Donner ensuite un nom à votre alert dans "Rule name" choisissez les règles pour le déclenchement de l'alerte, par exemple: "mempools.mempool_perc" "greater or equal" "60" pour: Lorsque le pourcentage d'utilisation de la mémoire est plus grand ou égal à 60.  
+Choisissez ensuite le "Delay" qui indique combien de temps la règle doit être vrai avant que l'alerte ne soit envoyée.  
 Enfin dans "Match devices,.." sélectionner l'appareil précédemment monitorer.
 <details>
 <summary>Photos :</summary>
@@ -113,9 +113,9 @@ Enfin dans "Match devices,.." sélectionner l'appareil précédemment monitorer.
 
 ## OID et MIB
 La MIB (Management Information Base) est un concept utilisé dans la gestion de réseaux informatiques pour stocker et accéder à des informations sur les éléments gérés du réseau.
-La MIB est une table qui ce trouve sur nos machine et qui est organisé de manière hiérarchique. <br>Chaque niveaux peut avoir une ou plusieurs case avec un numéro et une information lié a celle-ci.
+La MIB est une table qui se trouve sur nos machines et qui est organisée de manière hiérarchique. <br>Chaque niveau peut avoir une ou plusieurs case avec un numéro et une information lié à celle-ci.
 
-C’est avec la MIB que nous allons pouvoir construit nos OID (object identifier) qui nous permet donc de lier cette suite de chiffe (OID) et de la traduire en information intelligible pour l’informaticien.
+C’est avec la MIB que nous allons pouvoir construit nos OID (object identifier) qui nous permettent donc de lier cette suite de chiffres (OID) et de la traduire en information intelligible pour l’informaticien.
 ### MIB:<br>
 ![image](https://user-images.githubusercontent.com/92374387/209845455-26e5565d-9df6-4667-8869-4c3e07f54508.png)<br>
 
@@ -135,25 +135,25 @@ Un community dans MIB est une chaîne de caractères qui sert de mot de passe po
 Le SNMP utilise des communities pour autoriser l'accès à la MIB. Lorsqu'un gestionnaire de réseau envoie une requête SNMP à un agent de gestion, il doit spécifier le community à utiliser pour accéder à la MIB. Si le community spécifié correspond à un community autorisé sur l'agent de gestion, la requête est autorisée et les informations demandées sont renvoyées au gestionnaire de réseau. Si le community spécifié ne correspond pas à un community autorisé, la requête est rejetée et aucune information n'est renvoyée.  
 
 Chaque appareil a ça propre community qui de base s’appelle public pour mettre en place votre community il suffit d’écrire rocommunity pour le read-only ou rwcommunity pour read and write.<br>
-Ensuite le nom de votre community (default=public) puis la source qui peut donc être une adresse IP ou un hostname ou default ensuit a la fin vous pouvez ajouter l’OID c’est optionnel et seulement disponible en version 2c.<br>
+Ensuite le nom de votre community (default=public) puis la source qui peut donc être une adresse IP ou un hostname ou default ensuite à la fin vous pouvez ajouter l’OID c’est optionnel et seulement disponible en version 2c.<br>
 Ex :  rocommunity public 192.168.0.1
 
 La v3 n’utilise pas les community.
 
-La v1 et v2 utilise ces community pour s’identifier et communiquer entre appareil.
+La v1 et v2 utilisent ces community pour s’identifier et communiquer entre appareils.
 
 ## Les apport de SNMPv3
 
-Les apport de SNMPv3 sont la sécurité qui est presque inexistante dans le V1 et V2.<br>
+Les apports de SNMPv3 sont la sécurité qui est presque inexistante dans le V1 et V2.<br>
 La sécurité mise en place dans la v3 est:
 - L’authentification pour s’assurer de la personne avec qui on communique
-- le chiffrement pour évité que nos information ne fuite
-- l’estampillage du temps pour évité le replay de nos packet 
+- le chiffrement pour éviter que nos informations ne fuite
+- l’estampillage du temps pour éviter le replay de nos paquets 
 - le view access control model qui nous permet de choisir qui peut lire ou écrire dans la MIB.
 
 ## SNMP Traps
 
-Les traps sont des alerts envoyer pour prévenir d’un problem.<br> Ces infromation circule sur le port 162 en UDP.<br> Les trap sont prédefinie dans la MIB pour pouvoir les déchiffré si un trap est envoyer mais pas compris dans la MIB il sera ignoré.
+Les traps sont des alertes envoyer pour prévenir d’un problème.<br> Ces informations circulent sur le port 162 en UDP.<br> Les trap sont prédéfinies dans la MIB pour pouvoir les déchiffrer si un trap est envoyé mais pas compris dans la MIB il sera ignoré.
 
 # Sources
 
