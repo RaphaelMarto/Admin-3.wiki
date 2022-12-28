@@ -1,7 +1,7 @@
 #Introduction
 Les scripts PowerShell suivant permettent de gérer les comptes utilisateurs dans Active Directory à partir de fichiers CSV. Ils sont conçus pour être exécutés sur un serveur Windows servant d'AD. 
 Pour savoir comment installer un AD rendez-vous [ici](https://github.com/RaphaelMarto/Admin-3/wiki/Labo-4:-Installation-et-param%C3%A9trage-d'un-active-directory).  
-Chaque script utilise un csv dédier qui doivent se trouver au même endroit que le script.
+Chaque script utilise un csv dédié qui doit se trouver au même endroit que le script.
 
 # Les scripts
 ## Créer des comptes utilisateurs à partir d'un fichier CSV
@@ -135,13 +135,13 @@ foreach ($user in $users) {
 # Automatisé l'exécution des scripts
 
 Pour automatiser l'exécution d'un de ces scripts toutes les heures il faut utiliser la fonction de planification de tâches de Windows. 
-Faites windows et tapez "Task Scheduler".  
+Faites Windows et tapez "Task Scheduler".  
 Dans l'application allez dans "action" -> "Create Task...".  
 ![image](https://user-images.githubusercontent.com/62069633/209705516-cfc61f49-c2f4-4ffc-8517-c95cb43e7b20.png)
 
-Dans le menu "General" donnez un nom à la tâche et cochez la case "run whether user is logged on or not".  
-Dans le menu "Triggers" cliquez sur "New..." et cochez la case "Repeate task every" choisissez ensuite "1 hour" et "indefinitely" pour plus de sécurité vous pouvez aussi cochez la case "stop task if...".   
-Dans le menu "Actions" cliquez sur "New..." et sélectionnezr le chemin où se trouve le script et le csv.  
+Dans le menu "Général" donnez un nom à la tâche et cochez la case "run whether user is logged on or not".  
+Dans le menu "Triggers" cliquez sur "New..." et cochez la case "Repeate task every" choisissez ensuite "1 hour" et "indefinitely" pour plus de sécurité vous pouvez aussi cocher la case "stop task if...".   
+Dans le menu "Actions" cliquez sur "New..." et sélectionner le chemin où se trouvent le script et le csv.  
 Cliquez sur "OK" pour finaliser la création de la case.  
 
 
