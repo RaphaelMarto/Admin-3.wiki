@@ -74,3 +74,41 @@ Un message devrait ensuite apparaitre pour vous confirmer que tout c'est bien pa
 ![image](https://user-images.githubusercontent.com/62069633/209835180-246f899f-1cd5-4859-9047-8c7dcd54871b.png)
 ![image](https://user-images.githubusercontent.com/62069633/209835721-87aa6434-2a2c-496d-8579-666ab209dd92.png)
 ![image](https://user-images.githubusercontent.com/62069633/209837511-9316d72f-66af-4a0a-886a-c6918539d56b.png)
+
+
+### Synthèse
+
+## OID et MIB
+
+La MIB (management information base) est une table qui ce trouve sur nos machine et qui est organisé de manière hiérarchique chaque niveaux peut avoir une ou plusieurs case avec un numéro et une information lié a celle-ci.
+
+C’est avec la MIB que nous allons pouvoir construit nos OID (object identifier) qui nous permet donc de lier cette suite de chiffe (OID) et de la traduire en information intelligible pour l’informaticien. 
+![image](https://user-images.githubusercontent.com/92374387/209845455-26e5565d-9df6-4667-8869-4c3e07f54508.png)
+
+Ex : 1.3.6.1.4.1.343
+   1 ISO
+   1.3 organization,
+   1.3.6 DoD,
+   1.3.6.1 internet,
+   1.3.6.1.4 private,
+   1.3.6.1.4.1 IANA enterprise numbers,
+   1.3.6.1.4.1.343 Intel Corporation
+
+## Authentification et community
+
+Chaque appareil a ça propre community qui de base s’appelle public pour mettre en place votre community il suffit d’écrire rocommunity pour le read-only ou rwcommunity pour read and write
+Ensuite le nom de votre community (default=public) puis la source qui peut donc être une adresse IP ou un hostname ou default ensuit a la fin vous pouvez ajouter l’OID c’est optionnel et seulement disponible en version 2c
+Ex :  rocommunity public 192.168.0.1
+
+La v3 n’utilise pas les community.
+
+La v1 et v2 utilise ces community pour s’identifier et communiquer entre appareil.
+
+## Les apport de SNMPv3
+
+Les apport de SNMPv3 sont la sécurité qui est presque inexistante dans le V1 et V2.
+La sécurité mise en place dans la v3 est L’authentification pour s’assurer de la personne avec qui on communique, le chiffrement pour évité que nos information ne fuite, l’estampillage du temps pour évité le replay de nos packet ainsi que le view access control model qui nous permet de choissir qui peut lire ou écrire dans la MIB.
+
+## SNMP Traps
+
+Les traps sont des alerts envoyer pour prévenir d’un problem. Ces infromation circule sur le port 162 en UDP. Les trap sont prédefinie dans la MIB pour pouvoir les déchiffré si un trap est envoyer mais pas compris dans la MIB il sera ignoré.
