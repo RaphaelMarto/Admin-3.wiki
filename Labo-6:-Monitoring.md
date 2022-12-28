@@ -130,6 +130,10 @@ Ex : 1.3.6.1.4.1.343<br>
 
 ## Authentification et community
 
+Un community dans MIB est une chaîne de caractères qui sert de mot de passe pour accéder à des informations contenues dans la MIB, il est utilisé pour limiter l'accès à des informations sensibles dans la MIB et pour autoriser uniquement certains gestionnaires de réseau à accéder à ces informations.
+
+Le SNMP utilise des communities pour autoriser l'accès à la MIB. Lorsqu'un gestionnaire de réseau envoie une requête SNMP à un agent de gestion, il doit spécifier le community à utiliser pour accéder à la MIB. Si le community spécifié correspond à un community autorisé sur l'agent de gestion, la requête est autorisée et les informations demandées sont renvoyées au gestionnaire de réseau. Si le community spécifié ne correspond pas à un community autorisé, la requête est rejetée et aucune information n'est renvoyée.  
+
 Chaque appareil a ça propre community qui de base s’appelle public pour mettre en place votre community il suffit d’écrire rocommunity pour le read-only ou rwcommunity pour read and write.<br>
 Ensuite le nom de votre community (default=public) puis la source qui peut donc être une adresse IP ou un hostname ou default ensuit a la fin vous pouvez ajouter l’OID c’est optionnel et seulement disponible en version 2c
 Ex :  rocommunity public 192.168.0.1
