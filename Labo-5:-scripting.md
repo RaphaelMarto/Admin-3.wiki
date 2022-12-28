@@ -141,7 +141,7 @@ Dans l'application allez dans "action" -> "Create Task...".
 
 Dans le menu "Général" donnez un nom à la tâche et cochez la case "run whether user is logged on or not".  
 Dans le menu "Triggers" cliquez sur "New..." et cochez la case "Repeate task every" choisissez ensuite "1 hour" et "indefinitely" pour plus de sécurité vous pouvez aussi cocher la case "stop task if...".   
-Dans le menu "Actions" cliquez sur "New..." et sélectionner le chemin où se trouvent le script et le csv.  
+Dans le menu "Actions" cliquez sur "New..." et sélectionner le chemin où se trouve le script et le csv.  
 Cliquez sur "OK" pour finaliser la création de la case.  
 
 
