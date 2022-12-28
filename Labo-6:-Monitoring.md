@@ -47,7 +47,7 @@ Tout d'abord récupérer le zip contenant le docker de libreNMS:
 `wget https://github.com/librenms/docker/archive/refs/heads/master.zip`
 Maintenant installer unzip qui vous permettra et dézipper le zip:  
 `apt-get install unzip`  
-`unzip master.zip`
+`unzip master.zip`  
 Rendez-vous dans où se trouve le docker-compose:  
 `cd docker-master/examples/compose`  
 Enfin lancer le docker-compose:  
@@ -70,10 +70,19 @@ Un message devrait ensuite apparaitre pour vous confirmer que tout c'est bien pa
 
 </details> 
 
+### Ajouter une alerte
 
-![image](https://user-images.githubusercontent.com/62069633/209835180-246f899f-1cd5-4859-9047-8c7dcd54871b.png)
+Pour ajouter une alerte aller dans le menu "Alerts" -> "Alerts Rules" et cliquer ensuite sur "Create new alert rule".  
+Donner ensuite un nom à votre alert dans "Rule name" choisissez les règles pour le déclanchement de l'alert, par exemple: "mempools.mempool_perc" "greater or equal" "60" pour: Lorsque le pourcentage d'utilisation de la mémoire est plus gran ou égale à 60.  
+Choisissez ensuit le "Delay" qui indique combien de temps la règle doit être vrai avant que l'alerte ne soit envoyé.  
+Enfin dans "Match devices,.." sélectionner l'appareil précédemment monitorer.
+<details>
+<summary>Photos :</summary>
+
 ![image](https://user-images.githubusercontent.com/62069633/209835721-87aa6434-2a2c-496d-8579-666ab209dd92.png)
 ![image](https://user-images.githubusercontent.com/62069633/209837511-9316d72f-66af-4a0a-886a-c6918539d56b.png)
+
+</details> 
 
 
 # Synthèse
