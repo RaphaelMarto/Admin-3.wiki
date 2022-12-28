@@ -8,6 +8,26 @@ Dans cette documentation, nous vous guiderons pas à pas dans le processus d'ins
 # Prérequis
 Avoir un server linux à disposition sur le réseau à surveiller.
 
+## Installation de SNMP
+
+Tout d’abord récupérer le packet SNMP en entrant la command suivant (valable pour Ubuntu/Debian)
+
+`apt install snmpd`
+
+Une fois installer il faut allez dans le fichier snmpd.conf
+
+`nano /etc/snmp/snmpd.conf`
+
+Dans le fichier vous pouvez changer les information de contact et d’emplacement.
+
+Puis changer agentsaddress pour écouter sur le localhost ainsi qu’un inteface IP
+
+`agentAddress udp:127.0.0.1:161,udp:10.128.3.142:161`
+
+Enfin modifier la community avec les information nécessaire
+
+`rocommunity NomCommunity IP/Hostname OID/View`
+
 # Docker et docker compose 
 ## Docker
 
@@ -89,9 +109,9 @@ Enfin dans "Match devices,.." sélectionner l'appareil précédemment monitorer.
 
 ## OID et MIB
 
-La MIB (management information base) est une table qui ce trouve sur nos machine et qui est organisé de manière hiérarchique. Chaque niveaux peut avoir une ou plusieurs case avec un numéro et une information lié a celle-ci.
+La MIB (management information base) est une table qui ce trouve sur nos machine et qui est organisé de manière hiérarchique. <br>Chaque niveaux peut avoir une ou plusieurs case avec un numéro et une information lié a celle-ci.
 
-C’est avec la MIB que nous allons pouvoir construit nos OID (object identifier) qui nous permet donc de lier cette suite de chiffe (OID) et de la traduire en information intelligible pour l’informaticien. 
+C’est avec la MIB que nous allons pouvoir construit nos OID (object identifier) qui nous permet donc de lier cette suite de chiffe (OID) et de la traduire en information intelligible pour l’informaticien. <br>
 ![image](https://user-images.githubusercontent.com/92374387/209845455-26e5565d-9df6-4667-8869-4c3e07f54508.png)
 
 Ex : 1.3.6.1.4.1.343
@@ -105,7 +125,7 @@ Ex : 1.3.6.1.4.1.343
 
 ## Authentification et community
 
-Chaque appareil a ça propre community qui de base s’appelle public pour mettre en place votre community il suffit d’écrire rocommunity pour le read-only ou rwcommunity pour read and write
+Chaque appareil a ça propre community qui de base s’appelle public pour mettre en place votre community il suffit d’écrire rocommunity pour le read-only ou rwcommunity pour read and write.<br>
 Ensuite le nom de votre community (default=public) puis la source qui peut donc être une adresse IP ou un hostname ou default ensuit a la fin vous pouvez ajouter l’OID c’est optionnel et seulement disponible en version 2c
 Ex :  rocommunity public 192.168.0.1
 
@@ -115,9 +135,15 @@ La v1 et v2 utilise ces community pour s’identifier et communiquer entre appar
 
 ## Les apport de SNMPv3
 
-Les apport de SNMPv3 sont la sécurité qui est presque inexistante dans le V1 et V2.
+Les apport de SNMPv3 sont la sécurité qui est presque inexistante dans le V1 et V2.<br>
 La sécurité mise en place dans la v3 est L’authentification pour s’assurer de la personne avec qui on communique, le chiffrement pour évité que nos information ne fuite, l’estampillage du temps pour évité le replay de nos packet ainsi que le view access control model qui nous permet de choissir qui peut lire ou écrire dans la MIB.
 
 ## SNMP Traps
 
-Les traps sont des alerts envoyer pour prévenir d’un problem. Ces infromation circule sur le port 162 en UDP. Les trap sont prédefinie dans la MIB pour pouvoir les déchiffré si un trap est envoyer mais pas compris dans la MIB il sera ignoré.
+Les traps sont des alerts envoyer pour prévenir d’un problem.<br> Ces infromation circule sur le port 162 en UDP. Les trap sont prédefinie dans la MIB pour pouvoir les déchiffré si un trap est envoyer mais pas compris dans la MIB il sera ignoré.
+
+# Sources
+
+https://www.pcwdld.com/what-is-snmp-and-tutorial#wbounce-modal <br>
+https://fr.wikipedia.org/wiki/Management_information_base <br>
+https://www.frameip.com/snmp/?video=196#1-8211introduction-au-protocole-snmp <br>
