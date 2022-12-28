@@ -76,7 +76,7 @@ Un message devrait ensuite apparaitre pour vous confirmer que tout c'est bien pa
 ![image](https://user-images.githubusercontent.com/62069633/209837511-9316d72f-66af-4a0a-886a-c6918539d56b.png)
 
 
-### Synthèse
+# Synthèse
 
 ## OID et MIB
 
