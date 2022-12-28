@@ -108,8 +108,8 @@ Enfin dans "Match devices,.." sélectionner l'appareil précédemment monitorer.
 # Synthèse
 
 ## OID et MIB
-
-La MIB (management information base) est une table qui ce trouve sur nos machine et qui est organisé de manière hiérarchique. <br>Chaque niveaux peut avoir une ou plusieurs case avec un numéro et une information lié a celle-ci.
+La MIB (Management Information Base) est un concept utilisé dans la gestion de réseaux informatiques pour stocker et accéder à des informations sur les éléments gérés du réseau.
+La MIB est une table qui ce trouve sur nos machine et qui est organisé de manière hiérarchique. <br>Chaque niveaux peut avoir une ou plusieurs case avec un numéro et une information lié a celle-ci.
 
 C’est avec la MIB que nous allons pouvoir construit nos OID (object identifier) qui nous permet donc de lier cette suite de chiffe (OID) et de la traduire en information intelligible pour l’informaticien. <br>
 ![image](https://user-images.githubusercontent.com/92374387/209845455-26e5565d-9df6-4667-8869-4c3e07f54508.png)
