@@ -10,23 +10,27 @@ Avoir un server linux à disposition sur le réseau à surveiller.
 
 ## Installation de SNMP
 
-Tout d’abord récupérer le packet SNMP en entrant la command suivant (valable pour Ubuntu/Debian)
+Tout d’abord récupérer le packet SNMP en entrant la command suivant (valable pour Ubuntu/Debian).
 
 `apt install snmpd`
 
-Une fois installer il faut allez dans le fichier snmpd.conf
+Une fois installer il faut allez dans le fichier snmpd.conf.
 
-`nano /etc/snmp/snmpd.conf`
+`sudo nano /etc/snmp/snmpd.conf`
 
 Dans le fichier vous pouvez changer les information de contact et d’emplacement.
 
-Puis changer agentsaddress pour écouter sur le localhost ainsi qu’un inteface IP
+Puis changer agentsaddress pour écouter sur le localhost ainsi qu’un inteface IP.
 
 `agentAddress udp:127.0.0.1:161,udp:10.128.3.142:161`
 
-Enfin modifier la community avec les information nécessaire
+Enfin modifier la community avec les information nécessaire.
 
 `rocommunity NomCommunity IP/Hostname OID/View`
+
+Une fois les modification terminer sauvegarder et relancer le service snmpd.
+
+`sudo systemctl restart snmpd.service`
 
 # Docker et docker compose 
 ## Docker
@@ -111,17 +115,18 @@ Enfin dans "Match devices,.." sélectionner l'appareil précédemment monitorer.
 La MIB (Management Information Base) est un concept utilisé dans la gestion de réseaux informatiques pour stocker et accéder à des informations sur les éléments gérés du réseau.
 La MIB est une table qui ce trouve sur nos machine et qui est organisé de manière hiérarchique. <br>Chaque niveaux peut avoir une ou plusieurs case avec un numéro et une information lié a celle-ci.
 
-C’est avec la MIB que nous allons pouvoir construit nos OID (object identifier) qui nous permet donc de lier cette suite de chiffe (OID) et de la traduire en information intelligible pour l’informaticien. <br>
-![image](https://user-images.githubusercontent.com/92374387/209845455-26e5565d-9df6-4667-8869-4c3e07f54508.png)
+C’est avec la MIB que nous allons pouvoir construit nos OID (object identifier) qui nous permet donc de lier cette suite de chiffe (OID) et de la traduire en information intelligible pour l’informaticien.
+### MIB:<br>
+![image](https://user-images.githubusercontent.com/92374387/209845455-26e5565d-9df6-4667-8869-4c3e07f54508.png)<br>
 
-Ex : 1.3.6.1.4.1.343
-   1 ISO
-   1.3 organization,
-   1.3.6 DoD,
-   1.3.6.1 internet,
-   1.3.6.1.4 private,
-   1.3.6.1.4.1 IANA enterprise numbers,
-   1.3.6.1.4.1.343 Intel Corporation
+Ex : 1.3.6.1.4.1.343<br>
+   1 ISO<br>
+   1.3 organization,<br>
+   1.3.6 DoD,<br>
+   1.3.6.1 internet,<br>
+   1.3.6.1.4 private,<br>
+   1.3.6.1.4.1 IANA enterprise numbers,<br>
+   1.3.6.1.4.1.343 Intel Corporation<br>
 
 ## Authentification et community
 
@@ -140,7 +145,7 @@ La sécurité mise en place dans la v3 est L’authentification pour s’assurer
 
 ## SNMP Traps
 
-Les traps sont des alerts envoyer pour prévenir d’un problem.<br> Ces infromation circule sur le port 162 en UDP. Les trap sont prédefinie dans la MIB pour pouvoir les déchiffré si un trap est envoyer mais pas compris dans la MIB il sera ignoré.
+Les traps sont des alerts envoyer pour prévenir d’un problem.<br> Ces infromation circule sur le port 162 en UDP.<br> Les trap sont prédefinie dans la MIB pour pouvoir les déchiffré si un trap est envoyer mais pas compris dans la MIB il sera ignoré.
 
 # Sources
 
