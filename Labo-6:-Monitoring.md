@@ -135,7 +135,7 @@ Un community dans MIB est une chaîne de caractères qui sert de mot de passe po
 Le SNMP utilise des communities pour autoriser l'accès à la MIB. Lorsqu'un gestionnaire de réseau envoie une requête SNMP à un agent de gestion, il doit spécifier le community à utiliser pour accéder à la MIB. Si le community spécifié correspond à un community autorisé sur l'agent de gestion, la requête est autorisée et les informations demandées sont renvoyées au gestionnaire de réseau. Si le community spécifié ne correspond pas à un community autorisé, la requête est rejetée et aucune information n'est renvoyée.  
 
 Chaque appareil a ça propre community qui de base s’appelle public pour mettre en place votre community il suffit d’écrire rocommunity pour le read-only ou rwcommunity pour read and write.<br>
-Ensuite le nom de votre community (default=public) puis la source qui peut donc être une adresse IP ou un hostname ou default ensuit a la fin vous pouvez ajouter l’OID c’est optionnel et seulement disponible en version 2c
+Ensuite le nom de votre community (default=public) puis la source qui peut donc être une adresse IP ou un hostname ou default ensuit a la fin vous pouvez ajouter l’OID c’est optionnel et seulement disponible en version 2c.<br>
 Ex :  rocommunity public 192.168.0.1
 
 La v3 n’utilise pas les community.
@@ -145,7 +145,11 @@ La v1 et v2 utilise ces community pour s’identifier et communiquer entre appar
 ## Les apport de SNMPv3
 
 Les apport de SNMPv3 sont la sécurité qui est presque inexistante dans le V1 et V2.<br>
-La sécurité mise en place dans la v3 est L’authentification pour s’assurer de la personne avec qui on communique, le chiffrement pour évité que nos information ne fuite, l’estampillage du temps pour évité le replay de nos packet ainsi que le view access control model qui nous permet de choissir qui peut lire ou écrire dans la MIB.
+La sécurité mise en place dans la v3 est:
+- L’authentification pour s’assurer de la personne avec qui on communique
+- le chiffrement pour évité que nos information ne fuite
+- l’estampillage du temps pour évité le replay de nos packet 
+- le view access control model qui nous permet de choisir qui peut lire ou écrire dans la MIB.
 
 ## SNMP Traps
 
