@@ -59,8 +59,17 @@ Pour accéder à l'application ouvrer votre navigateur et tapper l'IP de votre s
 Si c'est la première fois que vous vous connectez vous devrez créer un compte sinon connecter vous.
 ### Ajouter un appareil à surveiller
 Maintenant il faut ajouter l'appareil que vous souhaiter surveillé, pour se faire aller dans "Devices" -> "Add Device".
+Ajouter ensuite simplement l'IP de l'appareil que vous souhaiter monitorer dans "Hostname or IP" et cliquer sur "Add device".  
+Un message devrait ensuite apparaitre pour vous confirmer que tout c'est bien passé.
+
+<details>
+<summary>Photos :</summary>
+
 ![image](https://user-images.githubusercontent.com/62069633/209834457-6e22e8f0-2f15-4b89-8161-bd5c78726162.png)
 ![image](https://user-images.githubusercontent.com/62069633/209844616-6dcbbb49-a3b3-42d5-9a11-b1dcbed96e78.png)
+
+</details> 
+
 
 ![image](https://user-images.githubusercontent.com/62069633/209835180-246f899f-1cd5-4859-9047-8c7dcd54871b.png)
 ![image](https://user-images.githubusercontent.com/62069633/209835721-87aa6434-2a2c-496d-8579-666ab209dd92.png)
