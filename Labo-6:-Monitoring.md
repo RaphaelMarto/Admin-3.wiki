@@ -159,7 +159,7 @@ La sécurité mise en place dans la v3 est:
 
 ## SNMP Traps
 
-Les traps sont des alertes envoyer pour prévenir d’un problème.<br> Ces informations circulent sur le port 162 en UDP.<br> Les traps sont prédéfinies dans la MIB, pour qu'ils soient pris en compte faut qu'il soit compris dans la MIB aussi non ils seront ignorés.
+Les traps sont des alertes envoyer pour prévenir d’un problème.<br> Ces informations circulent sur le port 162 en UDP.<br> Les traps sont prédéfinies dans la MIB, pour qu'ils soient pris en compte il faut qu'ils soient compris dans la MIB aussi non ils seront ignorés.
 
 # Sources
 
