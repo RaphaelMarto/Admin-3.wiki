@@ -69,7 +69,7 @@ LibreNMS est une application de surveillance de réseau open source qui vous per
 ## Installation et lancement
 Tout d'abord récupérer le zip contenant le docker de libreNMS:  
 `wget https://github.com/librenms/docker/archive/refs/heads/master.zip`
-Maintenant installer unzip qui vous permettra et dézipper le zip:  
+Maintenant installer unzip qui vous permettra de dézipper le zip:  
 `apt-get install unzip`  
 `unzip master.zip`  
 Rendez-vous dans le dossier où se trouve le docker-compose:  
@@ -157,6 +157,6 @@ Les traps sont des alertes envoyer pour prévenir d’un problème.<br> Ces info
 
 # Sources
 
-https://www.pcwdld.com/what-is-snmp-and-tutorial#wbounce-modal <br>
-https://fr.wikipedia.org/wiki/Management_information_base <br>
-https://www.frameip.com/snmp/?video=196#1-8211introduction-au-protocole-snmp <br>
+Pcwld, "What is SNMP? Basic Tutorial on NMS, MIBs, OIDs, Traps & Agents", consulter le 28/12/22, https://www.pcwdld.com/what-is-snmp-and-tutorial#wbounce-modal <br> Wikipédia, "Management information base", consulter le 28/12/22, https://fr.wikipedia.org/wiki/Management_information_base
+<br>
+Frameip, "PROTOCOLE SNMP", consulter le 28/12/22, https://www.frameip.com/snmp/?video=196#1-8211introduction-au-protocole-snmp <br>
