@@ -32,6 +32,12 @@ Une fois les modifications terminé sauvegarder et relancer le service snmpd.
 
 `sudo systemctl restart snmpd.service`
 
+Pour pouvoir récupérer des informations sur un autre hôte il faut utiliser snmpwalk ou snmpget.
+
+`snmpwalk -v 2c -c public 10.0.0.201`
+
+-v pour la version -c pour le nom de la community
+
 # Docker et docker compose 
 ## Docker
 
@@ -153,7 +159,7 @@ La sécurité mise en place dans la v3 est:
 
 ## SNMP Traps
 
-Les traps sont des alertes envoyer pour prévenir d’un problème.<br> Ces informations circulent sur le port 162 en UDP.<br> Les trap sont prédéfinies dans la MIB pour pouvoir les déchiffrer si un trap est envoyé mais pas compris dans la MIB il sera ignoré.
+Les traps sont des alertes envoyer pour prévenir d’un problème.<br> Ces informations circulent sur le port 162 en UDP.<br> Les traps sont prédéfinies dans la MIB, pour pouvoir les déchiffrer il faut qu'il soit compris dans la MIB aussi non ils seront ignorés.
 
 # Sources
 
