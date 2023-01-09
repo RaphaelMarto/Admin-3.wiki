@@ -159,4 +159,5 @@ Les traps sont des alertes envoyer pour prévenir d’un problème.<br> Ces info
 
 Pcwld, "What is SNMP? Basic Tutorial on NMS, MIBs, OIDs, Traps & Agents", consulter le 28/12/22, https://www.pcwdld.com/what-is-snmp-and-tutorial#wbounce-modal <br> Wikipédia, "Management information base", consulter le 28/12/22, https://fr.wikipedia.org/wiki/Management_information_base
 <br>
-Frameip, "PROTOCOLE SNMP", consulter le 28/12/22, https://www.frameip.com/snmp/?video=196#1-8211introduction-au-protocole-snmp <br>
+Frameip, "PROTOCOLE SNMP", consulter le 28/12/22, <br>
+https://www.frameip.com/snmp/?video=196#1-8211introduction-au-protocole-snmp <br>
